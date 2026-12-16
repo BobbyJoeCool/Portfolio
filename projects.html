@@ -6,7 +6,7 @@
 		<title>Robert Breutzmann | Projects</title>
 		<meta
 			name="description"
-			content="Projects by Robert Breutzmann: FitIQ, PalletIQ, ScribeIQ, Moffat Bay Marina and Family Passport Map, plus more apps, experiments, academic work and resources."
+			content="Projects by Robert Breutzmann: FitIQ, PalletIQ, ScribeIQ, Moffat Bay Marina and Family Passport Map, plus HailIQ, LoreIQ, LensIQ and more apps, experiments, academic work and resources."
 		/>
 		<link rel="canonical" href="https://bobbyjoecool.dev/projects.html" />
 		<meta property="og:type" content="website" />
@@ -69,7 +69,7 @@
 						<img src="Assets/icons/Tech-Icons/Playwright.svg" alt="" title="Playwright" width="52" height="52" loading="lazy" />
 						<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="" title="GitHub Actions" width="52" height="52" loading="lazy" />
 					</div>
-					<h3>FitIQ</h3>
+					<h3 class="app-title"><img class="app-icon" src="Assets/projects/fitiq/icon.webp" alt="" width="64" height="64" />FitIQ</h3>
 					<p class="project-status">
 						<span class="status-badge live">Live</span>
 						v1.5.5 · Solo project
@@ -146,7 +146,7 @@
 						<img src="Assets/icons/Tech-Icons/MySQL.png" alt="" title="MySQL" width="52" height="52" loading="lazy" />
 						<img src="Assets/icons/Tech-Icons/Playwright.svg" alt="" title="Playwright" width="52" height="52" loading="lazy" />
 					</div>
-					<h3>PalletIQ</h3>
+					<h3 class="app-title"><img class="app-icon" src="Assets/projects/palletiq/icon.webp" alt="" width="64" height="64" />PalletIQ</h3>
 					<p class="project-status">
 						<span class="status-badge active">Active development</span>
 						Floor app v1.11.1 · API v1.4.0 · Manager app v1.0.0 · Solo project
@@ -263,10 +263,10 @@
 						<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="52" height="52" loading="lazy" />
 						<img src="Assets/icons/Tech-Icons/Vite.svg" alt="" title="Vite / Vitest" width="52" height="52" loading="lazy" />
 					</div>
-					<h3>ScribeIQ</h3>
+					<h3 class="app-title"><img class="app-icon" src="Assets/projects/scribeiq/icon.webp" alt="" width="64" height="64" />ScribeIQ</h3>
 					<p class="project-status">
 						<span class="status-badge stable">Stable</span>
-						v1.0.2 · macOS on Apple Silicon · Solo project
+						v1.2.0 · macOS on Apple Silicon · Solo project
 					</p>
 					<figure class="demo-video" data-src="Assets/projects/scribeiq/demo.mp4" hidden>
 						<figcaption>Demo: recording a call and opening the speaker-labeled transcript (silent).</figcaption>
@@ -284,10 +284,11 @@
 							<li><strong>Two tracks, not one mix.</strong> A small Swift helper on Apple's ScreenCaptureKit records the mic and one chosen app's audio on a shared clock. My lines are labeled by which track they came from, so speaker detection only runs on the other side of group calls.</li>
 							<li><strong>The server owns the recording state.</strong> FastAPI runs the state machine and supervises the helper over stdin/stdout. The UI's buttons follow the server, and if the app crashes the helper sees its input close, saves and exits.</li>
 							<li><strong>Local inference.</strong> MLX Whisper transcribes each track on the Mac after recording; pyannote splits the other side into speakers, and a speaker can be renamed everywhere with one click.</li>
+							<li><strong>Optional cloud engines, through my own gateway (v1.2).</strong> With a <a href="#hailiq">HailIQ</a> key, an Engine picker adds Groq (free, fast) and ElevenLabs (most accurate, labels speakers itself). Each call track is still sent separately so my lines stay labeled; long Groq files are split and stitched, silences are cut first so Whisper doesn't invent text, and a cloud failure offers to rerun on Local. Local stays the default.</li>
 							<li><strong>Local-only server.</strong> It listens on 127.0.0.1 and checks the Host and Origin headers, so another web page can't start or stop a recording.</li>
 						</ul>
 						<h4>Stack</h4>
-						<p>Python, FastAPI, WebSockets, React, TypeScript, Vite, Vitest, MLX Whisper, pyannote.audio, pywebview; integrates a Swift + ScreenCaptureKit helper</p>
+						<p>Python, FastAPI, WebSockets, React, TypeScript, Vite, Vitest, MLX Whisper, pyannote.audio, pywebview; integrates a Swift + ScreenCaptureKit helper; optional Groq and ElevenLabs engines through HailIQ</p>
 						<h4>How it's verified</h4>
 						<p>
 							Python tests cover track merging, the recording state machine, the
@@ -333,7 +334,7 @@
 						<img src="Assets/icons/Tech-Icons/MySQL.png" alt="" title="MySQL" width="52" height="52" loading="lazy" />
 						<img src="Assets/icons/Tech-Icons/Azure.png" alt="" title="Azure App Service" width="52" height="52" loading="lazy" />
 					</div>
-					<h3>Moffat Bay Marina</h3>
+					<h3 class="app-title"><img class="app-icon" src="Assets/projects/moffat-bay/icon.webp" alt="" width="64" height="64" />Moffat Bay Marina</h3>
 					<p class="project-status">
 						<span class="status-badge live">Live</span>
 						Team capstone (CSD 460) · Team lead
@@ -403,7 +404,7 @@
 						<img src="Assets/icons/Tech-Icons/SQLite.png" alt="" title="SQLite" width="52" height="52" loading="lazy" />
 						<img src="Assets/icons/Tech-Icons/Docker.png" alt="" title="Docker (on Voyager)" width="52" height="52" loading="lazy" />
 					</div>
-					<h3>Family Passport Map</h3>
+					<h3 class="app-title"><img class="app-icon" src="Assets/projects/family-passport-map/icon.webp" alt="" width="64" height="64" />Family Passport Map</h3>
 					<p class="project-status">
 						<span class="status-badge live">Live</span>
 						v2.5.0 · Solo project
@@ -482,9 +483,9 @@
 			<div class="expand-list two-up">
 				<details class="expand-card" id="lensiq">
 					<summary>
-						<h3>LensIQ</h3>
-						<p class="summary-meta"><span class="status-badge live">Live</span> v1.1.0 · Self-hosted on Voyager</p>
-						<p>Self-hosted dashboards for Notion: tables, boards, charts and calendars over Notion databases, edited in place and written straight back to Notion.</p>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/lensiq/icon.webp" alt="" width="64" height="64" />LensIQ</h3>
+						<p class="summary-meta"><span class="status-badge live">Live</span> v1.4.0 · Self-hosted on Voyager</p>
+						<p>Self-hosted dashboards for Notion: tables, boards, charts, calendars and timelines over Notion databases, edited in place and written straight back to Notion.</p>
 						<div class="badge-row" aria-hidden="true">
 							<img src="Assets/icons/Language-Icons/TypeScript.png" alt="" title="TypeScript" width="32" height="32" loading="lazy" />
 							<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="32" height="32" loading="lazy" />
@@ -506,10 +507,13 @@
 						</p>
 						<h4>Highlights</h4>
 						<ul>
-							<li>Table, board, chart and calendar views per database, each with its own filters and sorts</li>
+							<li>Table, board, chart, calendar and timeline views per database, each with its own filters and sorts</li>
+							<li>Timelines (v1.4): one bar per row in lanes, with overlay markers pulled from other databases, readable on a phone</li>
+							<li>Conditional highlighting and row colors on tables, and value labels and totals on charts</li>
 							<li>Dashboards mixing views from any databases, in a grid that stacks to one column on a phone</li>
 							<li>Edits go straight to Notion; the API re-reads the page first, so a cell changed in Notion meanwhile is never silently overwritten</li>
 							<li>Rows cached in SQLite and refreshed every 60 seconds, with every Notion request going through one rate limiter</li>
+							<li>Scripted access (v1.4): scripts and AI agents manage views and dashboards with a Cloudflare Access service token, and every write is logged with who made it</li>
 							<li>A public demo: the same React app answering its API calls in the browser from fictional data</li>
 						</ul>
 						<h4>How it's verified</h4>
@@ -544,6 +548,131 @@
 							</button>
 							<button type="button" class="gallery-thumb" data-full="Assets/projects/lensiq/phone-dashboard.webp" data-caption="LensIQ: Dashboard on a phone, stacked to one column">
 								<img src="Assets/projects/lensiq/phone-dashboard-thumb.webp" alt="Dashboard on a phone" width="278" height="600" loading="lazy" />
+							</button>
+						</div>
+					</div>
+				</details>
+
+				<details class="expand-card" id="hailiq">
+					<summary>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/hailiq/icon.webp" alt="" width="64" height="64" />HailIQ</h3>
+						<p class="summary-meta"><span class="status-badge live">Live</span> v1.1.0 · Private, on Voyager</p>
+						<p>A self-hosted AI gateway: my apps send one OpenAI-style request, and HailIQ picks the model, falls back across free tiers, caps paid spend and logs every call.</p>
+						<div class="badge-row" aria-hidden="true">
+							<img src="Assets/icons/Language-Icons/Python.png" alt="" title="Python" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/FastAPI.png" alt="" title="FastAPI" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/SQLite.png" alt="" title="SQLite" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Docker.png" alt="" title="Docker" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Tailscale.svg" alt="" title="Tailscale" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="" title="GitHub Actions" width="32" height="32" loading="lazy" />
+						</div>
+					</summary>
+					<div class="expand-body">
+						<p>
+							Instead of each app carrying its own OpenRouter, Groq and ElevenLabs
+							code and keys, every app calls HailIQ with its own key. Apps ask
+							for an alias like <code>fast</code>, <code>smart</code> or
+							<code>agent</code>; HailIQ maps it to an ordered list of real
+							models in one YAML file, so swapping a model is a config change.
+							Provider keys live only on the gateway. It runs as one Docker
+							container on <a href="#voyager">Voyager</a>, reachable only over
+							Tailscale and a private Docker network, with no public port.
+							<a href="#scribeiq">ScribeIQ</a> v1.2 is built to use it for cloud transcription.
+						</p>
+						<p>
+							I built the routing, modes and logging myself on top of the
+							LiteLLM SDK rather than using its ready-made proxy, because that
+							logic is the part I wanted to understand.
+						</p>
+						<h4>Highlights</h4>
+						<ul>
+							<li>Fallback on rate limits, quota errors, timeouts and retired models, with per-model cooldowns and one deadline across all attempts; when streaming, it can still switch until the first real output</li>
+							<li>Cost modes (<code>free</code>, <code>free-first</code>, <code>paid</code>) and a monthly cap: each paid call reserves its worst-case cost first, so parallel requests can't overshoot</li>
+							<li>Privacy levels: a request marked <code>no-train</code> only goes to providers whose terms say they don't train on API data</li>
+							<li>Tool calling for agent apps, routed only to models verified to call tools, so fallback can switch provider partway through an agent's turn</li>
+							<li>An admin dashboard with no JavaScript (sessions, CSRF tokens, sign-in throttling, strict CSP): provider keys test-called before saving, per-app keys and defaults, usage and an audit log</li>
+							<li>Nightly backups, outage and spend alerts through ntfy, and a weekly report of retired and new models</li>
+							<li>Built and tested, release pending: an OpenAI-compatible transcription endpoint (Groq Whisper, ElevenLabs Scribe with speaker labels and a credit check before each upload) and provider balances</li>
+						</ul>
+						<h4>How it's verified</h4>
+						<p>
+							453 pytest tests with providers mocked and network access blocked,
+							covering fallback order, cooldowns, every mode, the cap, the
+							privacy filter, tool routing, streaming and the dashboard, plus the
+							OpenAI Python SDK used against it as a client. Ruff and pytest run
+							in GitHub Actions on every push. On Voyager, a fallback test with a
+							missing first model still answered from the next one.
+						</p>
+						<h4>Stack</h4>
+						<p>Python, FastAPI, LiteLLM SDK, SQLite, Jinja, Docker, Tailscale, ntfy, pytest, Ruff, GitHub Actions</p>
+						<p class="card-links"><a href="https://github.com/BobbyJoeCool/HailIQ" target="_blank" rel="noopener noreferrer">HailIQ source →</a></p>
+					</div>
+				</details>
+
+				<details class="expand-card" id="loreiq">
+					<summary>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/loreiq/icon.webp" alt="" width="64" height="64" />LoreIQ</h3>
+						<p class="summary-meta"><span class="status-badge stable">Stable</span> v1.1.0 · Runs locally with Ollama</p>
+						<p>A local, private AI co-DM for tabletop RPGs: it reads an Obsidian campaign vault and gives NPCs, hooks and prep ideas grounded in that world's own lore.</p>
+						<div class="badge-row" aria-hidden="true">
+							<img src="Assets/icons/Language-Icons/Python.png" alt="" title="Python" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/FastAPI.png" alt="" title="FastAPI" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/TypeScript.png" alt="" title="TypeScript" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/SQLite.png" alt="" title="SQLite + sqlite-vec" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Playwright.svg" alt="" title="Playwright" width="32" height="32" loading="lazy" />
+						</div>
+					</summary>
+					<div class="expand-body">
+						<p>
+							It sits beside the Dungeon Master, not in their chair: it never
+							touches rules or dice, so it works with any game system. Models
+							run on the computer through Ollama, with no API keys or
+							subscriptions, and campaign notes never leave it. Before each
+							reply, LoreIQ finds the lore that bears on the message (by name,
+							keyword and meaning, plus the notes those link to) and lists
+							the notes it used, with why each was picked.
+						</p>
+						<h4>Highlights</h4>
+						<ul>
+							<li>Live mode for the table: one tap on a phone for an NPC, tavern, rumor, complication or name gives three short options in seconds from a small, fast model</li>
+							<li>Phone pairing over home Wi-Fi by QR code; changes to settings, pairing and the vault stay with the Mac</li>
+							<li>Prep actions between sessions: consequences, loose threads, a stress test of the next plan, and recap to prep</li>
+							<li>Imports an Obsidian vault (folders, tags, infobox fields and <code>[[wikilinks]]</code>) and watches it, picking up edits within seconds</li>
+							<li>An Obsidian plugin (v1.1): chat beside your notes, continue writing at the cursor, and suggested edits or template fills reviewed as a diff, change by change</li>
+							<li>A prompt eval set that runs fixed questions on the real models and compares runs, so "is this prompt better?" has an answer</li>
+						</ul>
+						<h4>How it's verified</h4>
+						<p>
+							pytest for the server, Vitest for the web app and the Obsidian
+							plugin, and Playwright end-to-end tests against a fake Ollama. The
+							eval set runs locally on real models, and each plugin release gets
+							a written manual check in Obsidian.
+						</p>
+						<h4>Stack</h4>
+						<p>Python, FastAPI, React, TypeScript, Vite, SQLite, sqlite-vec, Ollama, Obsidian plugin API, pytest, Vitest, Playwright</p>
+						<p class="card-links"><a href="https://github.com/BobbyJoeCool/LoreIQ" target="_blank" rel="noopener noreferrer">LoreIQ source →</a></p>
+						<div class="project-gallery" aria-label="LoreIQ screenshots">
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/chat.webp" data-caption="LoreIQ: Chat: a reply about the campaign's lore, with the notes it used listed underneath">
+								<img src="Assets/projects/loreiq/chat-thumb.webp" alt="Chat reply with the notes it used" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/live.webp" data-caption="LoreIQ: Live: the quick buttons and their feed of cards">
+								<img src="Assets/projects/loreiq/live-thumb.webp" alt="Live tab with quick buttons and the feed" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/phone-live.webp" data-caption="LoreIQ: Live on a phone, buttons in thumb reach">
+								<img src="Assets/projects/loreiq/phone-live-thumb.webp" alt="Live tab on a phone" width="278" height="473" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/prep.webp" data-caption="LoreIQ: A new chat's quick start and the Prep actions">
+								<img src="Assets/projects/loreiq/prep-thumb.webp" alt="New chat with quick buttons and Prep actions" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/lore.webp" data-caption="LoreIQ: Lore: entries with filters, search and the Obsidian vault panel">
+								<img src="Assets/projects/loreiq/lore-thumb.webp" alt="Lore tab with entries and the vault panel" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/lore-entry.webp" data-caption="LoreIQ: A lore entry: its fields, notes and the entries that link to it">
+								<img src="Assets/projects/loreiq/lore-entry-thumb.webp" alt="A lore entry with fields and links" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/history.webp" data-caption="LoreIQ: History: saved chats and Live days, newest first">
+								<img src="Assets/projects/loreiq/history-thumb.webp" alt="History of saved chats" width="520" height="325" loading="lazy" />
 							</button>
 						</div>
 					</div>
@@ -616,43 +745,54 @@
 
 				<details class="expand-card" id="tldr-reader">
 					<summary>
-						<h3>TLDR Reader</h3>
-						<p class="summary-meta"><span class="status-badge live">Live</span> v2.1.0 · New items each weekday</p>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/tldr-reader/icon.webp" alt="" width="64" height="64" />TLDR Reader</h3>
+						<p class="summary-meta"><span class="status-badge live">Live</span> v3.0.0 · Invite-only, self-hosted on Voyager</p>
 						<p>A personal reader for the TLDR newsletter: browse by day and edition, flag items to a reading list, and save favorites.</p>
 						<div class="badge-row" aria-hidden="true">
-							<img src="Assets/icons/Language-Icons/JavaScript.png" alt="" title="JavaScript" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/TypeScript.png" alt="" title="TypeScript" width="32" height="32" loading="lazy" />
 							<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Language-Icons/NodeJS.png" alt="" title="Node.js" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/Azure.png" alt="" title="Azure Static Web Apps / Functions" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/CosmosDB.png" alt="" title="Azure Cosmos DB" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/NodeJS.png" alt="" title="Node.js / Express" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/SQL.png" alt="" title="PostgreSQL" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Docker.png" alt="" title="Docker" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Cloudflare.svg" alt="" title="Cloudflare Access + Tunnel" width="32" height="32" loading="lazy" />
 							<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="" title="GitHub Actions" width="32" height="32" loading="lazy" />
 						</div>
 					</summary>
 					<div class="expand-body">
 						<p>
-							A deterministic Node.js pipeline, run each weekday morning by
-							GitHub Actions, collects the day's items from all 14 TLDR editions
-							and publishes them as static JSON. Reading-list
-							and saved-item state lives in Azure Cosmos DB behind Microsoft
-							sign-in.
+							A deterministic Node.js pipeline collects each weekday's items
+							from all 14 TLDR editions and publishes them as static JSON. In
+							v3.0 I moved it off Azure to <a href="#voyager">Voyager</a>: an
+							Express server on PostgreSQL replaced Azure Functions and Cosmos
+							DB with the same API, and the ingest runs as a cron job that
+							backfills any missed day from the last two weeks on its own.
 						</p>
 						<p class="boundary-note">
 							<strong>Content boundary:</strong> it stores each item's headline
 							and TLDR's short summary, with a link to the original article. I
-							built it for my own reading; it isn't affiliated with TLDR.
+							built it for my own reading; it isn't affiliated with TLDR, and
+							the live site is invite-only.
 						</p>
 						<h4>Highlights</h4>
 						<ul>
 							<li>Browse This Week and Last Week by day and newsletter edition</li>
-							<li>Archive calendar: pick any past date with items</li>
+							<li>Archive calendar: pick any past date with items, across year boundaries</li>
 							<li>Flag items to a Reading List; star them to save</li>
-							<li>Microsoft (Azure AD) sign-in with per-user state</li>
-							<li>Planned: edition and date filters and keyword search for saved items</li>
+							<li>Invite-only sign-in through Cloudflare Access (Google, an emailed one-time PIN, or a passkey), checked against an allow-list on every API request</li>
+							<li>Each push to main builds the server's Docker image on GitHub, so deploying is a pull on the server</li>
+							<li>Installs to a phone's home screen with its own icon</li>
 						</ul>
+						<h4>How it's verified</h4>
+						<p>
+							Vitest unit tests for the server (against a real Postgres via
+							PGlite), the ingest and backfill scripts and the migration, and
+							Playwright end-to-end tests that run the real server at desktop and
+							phone sizes against saved fixtures, never the live TLDR site.
+						</p>
 						<h4>Stack</h4>
-						<p>React, JavaScript, Vite, Node.js, Cheerio, Azure Static Web Apps, Azure Functions, Azure Cosmos DB, GitHub Actions</p>
+						<p>React, TypeScript, JavaScript, Vite, Node.js, Express, PostgreSQL, Cheerio, Docker, Cloudflare Access + Tunnel, GitHub Actions, Vitest, Playwright</p>
 						<p class="card-links">
-							<a href="https://happy-bush-0f619981e.7.azurestaticapps.net" target="_blank" rel="noopener noreferrer">Open TLDR Reader →</a>
+							<a href="https://tldr.bobbyjoecool.dev" target="_blank" rel="noopener noreferrer">Open TLDR Reader (invite-only) →</a>
 							<a href="https://github.com/BobbyJoeCool/TLDR-Reader" target="_blank" rel="noopener noreferrer">TLDR Reader source →</a>
 						</p>
 						<div class="project-gallery" aria-label="TLDR Reader screenshots">
@@ -685,7 +825,7 @@
 			<div class="expand-list two-up">
 				<details class="expand-card" id="voicewright">
 					<summary>
-						<h3>Voicewright</h3>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/voicewright/icon.webp" alt="" width="64" height="64" />Voicewright</h3>
 						<p class="summary-meta"><span class="status-badge stable">Stable</span> v1.0.0 · Runs locally on a Mac</p>
 						<p>A local text-to-speech app: design a custom voice from a description, then render a tagged script to one audio file.</p>
 						<div class="badge-row" aria-hidden="true">
@@ -767,7 +907,7 @@
 				<details class="expand-card" id="voyager">
 					<summary>
 						<h3>Voyager</h3>
-						<p class="summary-meta"><span class="status-badge live">Live</span> Home server · Hosting 2 apps, more moving in</p>
+						<p class="summary-meta"><span class="status-badge live">Live</span> Home server · Hosting 4 apps, more moving in</p>
 						<p>A 2011 MacBook Pro rebuilt as an always-on, headless Ubuntu server that hosts my apps in Docker behind a Cloudflare Tunnel.</p>
 						<div class="badge-row" aria-hidden="true">
 							<img src="Assets/icons/Tech-Icons/Ubuntu.svg" alt="" title="Ubuntu Server" width="32" height="32" loading="lazy" />
@@ -790,7 +930,9 @@
 						<ul>
 							<li><a href="#family-passport-map">Family Passport Map</a>: moved from Azure App Service in v2.5.0, live at passport.bobbyjoecool.dev</li>
 							<li><a href="#lensiq">LensIQ</a>: my Notion dashboards, behind Cloudflare Access so only listed accounts get in</li>
-							<li>A Cloudflare Tunnel (cloudflared) that publishes both sites with no open router ports</li>
+							<li><a href="#tldr-reader">TLDR Reader</a>: moved from Azure Static Web Apps, Functions and Cosmos DB in v3.0, now Express and PostgreSQL behind Cloudflare Access, live at tldr.bobbyjoecool.dev</li>
+							<li><a href="#hailiq">HailIQ</a>: my AI gateway, with no public address at all; apps reach it over Tailscale or a private Docker network</li>
+							<li>A Cloudflare Tunnel (cloudflared) that publishes the public sites with no open router ports</li>
 							<li>A Samba file share for the house</li>
 							<li>A nightly backup job (cron) that archives app data and keeps 14 days of copies</li>
 						</ul>
@@ -923,8 +1065,8 @@
 			<div class="expand-list">
 				<details class="expand-card" id="cheatsheets">
 					<summary>
-						<h3>CheatSheets</h3>
-						<p class="summary-meta"><span class="status-badge live">Live</span> 4,066 sheets across 72 collections</p>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/cheatsheets/icon.webp" alt="" width="64" height="64" />CheatSheets</h3>
+						<p class="summary-meta"><span class="status-badge live">Live</span> 4,126 sheets across 73 collections</p>
 						<p>Single-page technical reference sheets that print on one 8.5″ × 11″ page, with a dark screen mode and a light print mode.</p>
 						<div class="badge-row" aria-hidden="true">
 							<img src="Assets/icons/Language-Icons/HTML5.png" alt="" title="HTML" width="32" height="32" loading="lazy" />
@@ -951,8 +1093,8 @@
 						<p>
 							Concepts and tools, testing, command line, Python, Java, the C
 							family, JavaScript/TypeScript, web design, server and full-stack,
-							databases, markup, cloud, DevOps and containers, office tools, and
-							more.
+							databases, markup, cloud, DevOps and containers, AI engineering,
+							office tools, and more.
 						</p>
 						<h4>Stack</h4>
 						<p>HTML, CSS, JavaScript, Prism.js, GitHub Pages</p>

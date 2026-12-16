@@ -84,13 +84,13 @@
 
 				<div class="entry">
 					<p class="entry-head">
-						<span><strong>ScribeIQ</strong> · Stable</span>
-						<a href="https://github.com/BobbyJoeCool/ScribeIQ">github.com/BobbyJoeCool/ScribeIQ</a>
+						<span><strong>HailIQ</strong> · Live (private)</span>
+						<a href="https://github.com/BobbyJoeCool/HailIQ">github.com/BobbyJoeCool/HailIQ</a>
 					</p>
-					<p class="stack">Python, FastAPI, WebSockets, React, TypeScript, MLX Whisper, pyannote.audio; integrates a Swift recorder helper</p>
+					<p class="stack">Python, FastAPI, LiteLLM SDK, SQLite, Docker, Tailscale, pytest, GitHub Actions</p>
 					<ul>
-						<li>Designed an on-device macOS call transcriber that records the mic and the call as two synced tracks, so speakers are labeled by source; the FastAPI server owns the recording state and supervises the recorder.</li>
-						<li>Transcribes locally on Apple Silicon after recording; Python tests cover track merging, the state machine, the recorder protocol and every endpoint, with Vitest for the UI.</li>
+						<li>Built a self-hosted AI gateway my apps call instead of providers: one OpenAI-compatible API, fallback across free tiers with per-model cooldowns, privacy routing, and a monthly cap that reserves each paid call's worst-case cost.</li>
+						<li>Runs in Docker on my home server, reachable only over Tailscale; my ScribeIQ transcriber routes its cloud engines through it. 453 pytest tests in CI.</li>
 					</ul>
 				</div>
 
@@ -107,7 +107,7 @@
 				</div>
 
 				<p class="more">
-					More at <a href="https://bobbyjoecool.dev/">bobbyjoecool.dev</a>: Family Passport Map, TLDR Reader, DragonLedger, Voicewright.
+					More at <a href="https://bobbyjoecool.dev/">bobbyjoecool.dev</a>: LoreIQ, ScribeIQ, LensIQ, Family Passport Map.
 				</p>
 			</section>
 

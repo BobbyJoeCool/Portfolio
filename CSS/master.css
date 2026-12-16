@@ -754,3 +754,34 @@ A <details> card: the summary is the compact view, the body is the full write-up
 	color: var(--text-muted);
 	font-size: 0.9rem;
 }
+
+/*
+APP ICONS
+A project's own app icon, shown beside its name on project cards.
+*/
+.app-title {
+	display: flex;
+	align-items: center;
+	gap: 0.45em;
+}
+
+.project-card > .app-title {
+	justify-content: center;
+}
+
+/* Two classes, so card-wide img rules (padding, max-width) don't apply */
+.app-title .app-icon {
+	flex: none;
+	width: 1.35em;
+	height: 1.35em;
+	max-width: none;
+	padding: 0;
+	margin: 0;
+	border-radius: 22%;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.expand-card .app-title .app-icon {
+	width: 1.6em;
+	height: 1.6em;
+}
