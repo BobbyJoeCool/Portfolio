@@ -6,14 +6,14 @@
 		<title>Robert Breutzmann | Projects</title>
 		<meta
 			name="description"
-			content="Projects by Robert Breutzmann: FitIQ, PalletIQ, ScribeIQ, Moffat Bay Marina and Family Passport Map, plus more apps, experiments, academic work and resources."
+			content="Projects by Robert Breutzmann: Moffat Bay Marina, HailIQ, LoreIQ, PalletIQ, ScribeIQ and VoiceWrightIQ, plus DragonLedger, FitIQ, LensIQ and more apps, experiments, academic work and resources."
 		/>
 		<link rel="canonical" href="https://bobbyjoecool.dev/projects.html" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content="Robert Breutzmann | Projects" />
 		<meta
 			property="og:description"
-			content="Case studies for FitIQ, PalletIQ, ScribeIQ, Moffat Bay Marina and Family Passport Map: the problem, my role, what I built, and how it's verified."
+			content="Case studies for Moffat Bay Marina, HailIQ, LoreIQ, PalletIQ, ScribeIQ and VoiceWrightIQ: the problem, my role, what I built, and how it's verified."
 		/>
 		<meta property="og:url" content="https://bobbyjoecool.dev/projects.html" />
 		<meta property="og:image" content="https://bobbyjoecool.dev/Assets/Images/profile.jpg" />
@@ -59,78 +59,199 @@
 			<!-- ===================== FEATURED ===================== -->
 			<h2 class="group-heading" id="featured">Featured</h2>
 			<section class="card-grid masonry-grid" aria-labelledby="featured">
-				<!-- FitIQ -->
-				<article class="language-card project-card" id="fitiq">
+				<!-- Moffat Bay Marina -->
+				<article class="language-card project-card" id="moffat-bay">
 					<div class="tech-stack" aria-hidden="true">
-						<img src="Assets/icons/Language-Icons/TypeScript.png" alt="" title="TypeScript" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Tech-Icons/Vite.svg" alt="" title="Vite" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Language-Icons/SQL.png" alt="" title="Supabase (Auth + PostgreSQL)" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Tech-Icons/Playwright.svg" alt="" title="Playwright" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="" title="GitHub Actions" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Language-Icons/Java.png" alt="" title="Java / Jakarta EE" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Language-Icons/JSP.png" alt="" title="JSP / JSTL" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Tech-Icons/MySQL.png" alt="" title="MySQL" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Tech-Icons/Azure.png" alt="" title="Azure App Service" width="52" height="52" loading="lazy" />
 					</div>
-					<h3>FitIQ</h3>
+					<h3 class="app-title"><img class="app-icon" src="Assets/projects/moffat-bay/icon.webp" alt="" width="64" height="64" />Moffat Bay Marina</h3>
 					<p class="project-status">
 						<span class="status-badge live">Live</span>
-						v1.5.5 · Solo project
+						Team capstone (CSD 460) · Team lead
 					</p>
 					<div class="case-study">
 						<h4>Problem</h4>
 						<p>
-							My household wanted one place to plan workouts, log sets on a
-							phone mid-workout, and track progress, with each person's data
-							private and no hosting bill.
+							The capstone brief: a booking site for a fictional marina on
+							Joviedsa Island where visitors register, sign in, and reserve one
+							of 72 slips across three docks.
 						</p>
 						<h4>My role</h4>
-						<p>Solo: design, build, tests and deployment.</p>
+						<p>Team lead on a team of four.</p>
 						<h4>What I built</h4>
 						<ul>
-							<li>An installable PWA in React and TypeScript on GitHub Pages. The browser talks straight to Supabase Auth and Postgres; there's no custom backend.</li>
-							<li>Privacy enforced in the database: Row Level Security on every table, plus ownership triggers so no row can point at another person's data.</li>
-							<li>An 876-exercise library, reusable plans, and one-handed set logging that saves each set the moment it's completed, so a sleeping phone loses nothing.</li>
-							<li>History, personal records, weight and measurement charts, and a public demo account that reseeds every week.</li>
+							<li><strong>Process:</strong> set up page contracts and role rotation so four people could build pages in parallel.</li>
+							<li><strong>Front end:</strong> Registration, Reservation (Book a Slip), and My Fleet.</li>
+							<li><strong>Back end:</strong> Login, and Edit User Info / Register a Boat.</li>
+							<li><strong>Database:</strong> we designed the first version together; after that I owned all database management, including keeping the ERD current.</li>
+							<li><strong>Deployment:</strong> Azure App Service with Azure Database for MySQL.</li>
 						</ul>
 						<h4>Stack</h4>
-						<p>React, TypeScript, Vite, Supabase (Auth + PostgreSQL), Playwright, GitHub Actions, GitHub Pages</p>
+						<p>Java, Jakarta EE, JSP, JSTL, MySQL, Maven, Apache Tomcat, Azure App Service</p>
 						<h4>How it's verified</h4>
 						<p>
-							A two-account RLS test checks every table, including cross-parent
-							cases (188 checks). Playwright end-to-end tests of the main flows
-							run in GitHub Actions against a local Supabase stack.
+							JUnit tests for the shared validation rules run on every Maven
+							build, and each page has a written functional test plan with
+							results. We promoted builds through separate Dev, QA and
+							Production environments.
 						</p>
 						<h4>Limitation</h4>
 						<p>
-							With no backend of my own, any rule beyond "this row is yours" has
-							to live in Postgres policies and triggers. It runs within the free
-							tiers of my current deployment, which caps how far it can grow.
+							It's a team project: the pages not listed above were built by my
+							teammates. The Azure instance sleeps when idle, so the first visit
+							can take up to a minute to load; moving it to
+							<a href="#voyager">Voyager</a> is planned, which will fix that.
 						</p>
 					</div>
-					<p class="demo-login">
-						Demo login: <code>demo@bobbyjoecool.dev</code> / <code>try-fitiq-demo</code>
-					</p>
 					<div class="card-links">
-						<a href="https://fitiq.bobbyjoecool.dev" target="_blank" rel="noopener noreferrer" class="repo-card pages"><h5>Try the FitIQ demo</h5></a>
-						<a href="https://github.com/BobbyJoeCool/FitIQ" target="_blank" rel="noopener noreferrer" class="repo-card"><h5>FitIQ source</h5></a>
-						<a href="https://github.com/BobbyJoeCool/FitIQ/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" class="repo-card"><h5>FitIQ architecture notes</h5></a>
+						<a href="https://moffatbay-blueteam-ac9638.azurewebsites.net/" target="_blank" rel="noopener noreferrer" class="repo-card pages"><h5>Visit Moffat Bay Marina</h5></a>
+						<a href="https://github.com/BobbyJoeCool/csd460-blueteam" target="_blank" rel="noopener noreferrer" class="repo-card"><h5>Moffat Bay team repo</h5></a>
 					</div>
-					<div class="project-gallery" aria-label="FitIQ screenshots">
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/demo.webp" data-caption="FitIQ: Demo: choosing Leg Day, logging two sets with the rest timer, moving to the next exercise, and opening Progress">
-							<img src="Assets/projects/fitiq/demo-thumb.webp" alt="Animated demo of logging a workout" width="520" height="325" loading="lazy" />
+					<div class="project-gallery" aria-label="Moffat Bay Marina screenshots">
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/home.webp" data-caption="Moffat Bay Marina: Home page with the Book a Slip call to action">
+							<img src="Assets/projects/moffat-bay/home-thumb.webp" alt="Home page with the Book a Slip call to action" width="520" height="325" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/dashboard.webp" data-caption="FitIQ: Dashboard with the next workout, this week, and latest weight">
-							<img src="Assets/projects/fitiq/dashboard-thumb.webp" alt="Dashboard with the next workout, this week, and latest weight" width="520" height="325" loading="lazy" />
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/register.webp" data-caption="Moffat Bay Marina: Account registration form with live password rules">
+							<img src="Assets/projects/moffat-bay/register-thumb.webp" alt="Account registration form with live password rules" width="520" height="325" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/workout.webp" data-caption="FitIQ: Logging a set: Barbell Squat with last time, set 2 of 3, and the rest timer">
-							<img src="Assets/projects/fitiq/workout-thumb.webp" alt="Barbell Squat set logging with the rest timer" width="520" height="325" loading="lazy" />
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/reservation.webp" data-caption="Moffat Bay Marina: Reserve Your Slip page, prompting the visitor to sign in">
+							<img src="Assets/projects/moffat-bay/reservation-thumb.webp" alt="Reserve Your Slip page, prompting the visitor to sign in" width="520" height="325" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/progress.webp" data-caption="FitIQ: Weight over time chart for 90 days">
-							<img src="Assets/projects/fitiq/progress-thumb.webp" alt="Weight over time chart" width="520" height="325" loading="lazy" />
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/about.webp" data-caption="Moffat Bay Marina: About page for the marina">
+							<img src="Assets/projects/moffat-bay/about-thumb.webp" alt="About page for the marina" width="520" height="325" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/library.webp" data-caption="FitIQ: Exercise library filtered to barbell quadriceps exercises">
-							<img src="Assets/projects/fitiq/library-thumb.webp" alt="Exercise library with filters" width="520" height="325" loading="lazy" />
+					</div>
+				</article>
+
+				<!-- HailIQ -->
+				<article class="language-card project-card" id="hailiq">
+					<div class="tech-stack" aria-hidden="true">
+						<img src="Assets/icons/Language-Icons/Python.png" alt="" title="Python" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Language-Icons/FastAPI.png" alt="" title="FastAPI" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Tech-Icons/SQLite.png" alt="" title="SQLite" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Tech-Icons/Docker.png" alt="" title="Docker" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Tech-Icons/Tailscale.svg" alt="" title="Tailscale" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="" title="GitHub Actions" width="52" height="52" loading="lazy" />
+					</div>
+					<h3 class="app-title"><img class="app-icon" src="Assets/projects/hailiq/icon.webp" alt="" width="64" height="64" />HailIQ</h3>
+					<p class="project-status">
+						<span class="status-badge live">Live</span>
+						v1.4.0 · Private, on Voyager · Solo project
+					</p>
+					<div class="case-study">
+						<h4>Problem</h4>
+						<p>
+							Each of my apps that uses AI needed its own provider code, keys and plan for when a free tier runs out. I wanted one place to handle all of that, with a hard limit on what it can spend.
+						</p>
+						<h4>My role</h4>
+						<p>
+							Solo: design, build, tests, deployment and operations. I wrote the routing, modes and logging myself on top of the LiteLLM SDK rather than using its ready-made proxy, because that logic is the part I wanted to understand.
+						</p>
+						<h4>What I built</h4>
+						<ul>
+							<li><strong>One API for every app.</strong> Apps send an OpenAI-style request for an alias like <code>fast</code>, <code>smart</code> or <code>agent</code>; one YAML file maps it to an ordered list of real models. Provider keys live only on the gateway.</li>
+							<li><strong>Fallback.</strong> Rate limits, quota errors, timeouts and retired models move the request to the next model, with per-model cooldowns and one deadline across all attempts. When streaming, it can still switch until the first real output.</li>
+							<li><strong>Spending limits.</strong> Cost modes (<code>free</code>, <code>free-first</code>, <code>paid</code>), a monthly cap, and budgets per app and per provider key. Each paid call reserves its worst-case cost first, so parallel requests can't overshoot.</li>
+							<li><strong>Privacy levels.</strong> A request marked <code>no-train</code> only goes to providers whose terms say they don't train on API data.</li>
+							<li><strong>More than chat (v1.2 to v1.4).</strong> Transcription with speaker labels, text to speech, image generation and editing, voice design, and a live list of every provider's ready-made voices.</li>
+							<li><strong>An admin dashboard with no JavaScript:</strong> provider keys, per-app settings, usage, balances and a weekly model report, behind sessions, CSRF tokens, sign-in throttling and a strict CSP.</li>
+						</ul>
+						<h4>Stack</h4>
+						<p>Python, FastAPI, LiteLLM SDK, SQLite, Jinja, Docker, Tailscale, ntfy, pytest, Ruff, GitHub Actions</p>
+						<h4>How it's verified</h4>
+						<p>
+							1,001 pytest tests with providers mocked and network access blocked, covering fallback order, cooldowns, the cap, the privacy filter, streaming, audio, images and the dashboard, plus the OpenAI Python SDK used against it as a client. Ruff and pytest run in GitHub Actions on every push. On Voyager, a request whose first model was missing still answered from the next one.
+						</p>
+						<h4>Limitation</h4>
+						<p>
+							It runs on one home server with no public address, so there's no demo to try. The newest providers have only answered small test requests so far. <a href="#scribeiq">ScribeIQ</a> and <a href="#voicewright">VoiceWrightIQ</a> are built to use it; moving more of my apps onto it is next.
+						</p>
+					</div>
+					<div class="card-links">
+						<a href="https://github.com/BobbyJoeCool/HailIQ" target="_blank" rel="noopener noreferrer" class="repo-card"><h5>HailIQ source</h5></a>
+					</div>
+					<div class="project-gallery" aria-label="HailIQ screenshots">
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/hailiq/usage.webp" data-caption="HailIQ: Usage page: spend against the monthly cap, and requests by app (made-up data)">
+							<img src="Assets/projects/hailiq/usage-thumb.webp" alt="Usage page with spend, request totals and a table by app" width="520" height="325" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/plan.webp" data-caption="FitIQ: Plan builder: Leg Day with targets and rest">
-							<img src="Assets/projects/fitiq/plan-thumb.webp" alt="Leg Day plan with targets and rest" width="520" height="325" loading="lazy" />
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/hailiq/apps.webp" data-caption="HailIQ: Apps page: each app's default mode, privacy level and budget (made-up data)">
+							<img src="Assets/projects/hailiq/apps-thumb.webp" alt="Apps page with settings for each app" width="520" height="325" loading="lazy" />
+						</button>
+					</div>
+				</article>
+
+				<!-- LoreIQ -->
+				<article class="language-card project-card" id="loreiq">
+					<div class="tech-stack" aria-hidden="true">
+						<img src="Assets/icons/Language-Icons/Python.png" alt="" title="Python" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Language-Icons/FastAPI.png" alt="" title="FastAPI" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Language-Icons/TypeScript.png" alt="" title="TypeScript" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Tech-Icons/SQLite.png" alt="" title="SQLite + sqlite-vec" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Tech-Icons/Playwright.svg" alt="" title="Playwright" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="" title="GitHub Actions" width="52" height="52" loading="lazy" />
+					</div>
+					<h3 class="app-title"><img class="app-icon" src="Assets/projects/loreiq/icon.webp" alt="" width="64" height="64" />LoreIQ</h3>
+					<p class="project-status">
+						<span class="status-badge stable">Stable</span>
+						v1.1.0 · Runs locally with Ollama · Solo project
+					</p>
+					<div class="case-study">
+						<h4>Problem</h4>
+						<p>
+							A Dungeon Master's world lives in their notes, and general AI tools don't know any of it. LoreIQ gives ideas grounded in the campaign's own lore, fast enough to use mid-game, without uploading the notes anywhere.
+						</p>
+						<h4>My role</h4>
+						<p>
+							Solo: architecture, Python back end, retrieval, React app, Obsidian plugin and tests.
+						</p>
+						<h4>What I built</h4>
+						<ul>
+							<li><strong>Retrieval that shows its work.</strong> Before each reply it finds the lore that bears on the message (by name, keyword and meaning, plus the notes those link to) and lists the notes it used, with why each was picked.</li>
+							<li><strong>Live mode for the table.</strong> One tap on a phone for an NPC, tavern, rumor, complication or name gives three short options in seconds from a small, fast model. Phones pair over home Wi-Fi with a QR code.</li>
+							<li><strong>Prep between sessions:</strong> consequences, loose threads, a stress test of the next plan, and recap to prep.</li>
+							<li><strong>Obsidian import.</strong> Reads folders, tags, infobox fields and <code>[[wikilinks]]</code>, then watches the vault and picks up edits within seconds.</li>
+							<li><strong>An Obsidian plugin (v1.1):</strong> chat beside your notes, continue writing at the cursor, and suggested edits or template fills reviewed as a diff, change by change. Nothing is written until you accept it.</li>
+							<li><strong>A prompt eval set</strong> that runs fixed questions on the real models and compares runs, so "is this prompt better?" has an answer.</li>
+						</ul>
+						<h4>Stack</h4>
+						<p>Python, FastAPI, React, TypeScript, Vite, SQLite, sqlite-vec, Ollama, Obsidian plugin API, pytest, Vitest, Playwright, GitHub Actions</p>
+						<h4>How it's verified</h4>
+						<p>
+							In GitHub Actions: 1,437 pytest tests for the server, 805 Vitest tests across the web app and the plugin, and 206 Playwright end-to-end tests against a fake Ollama. The eval set runs locally on real models, and each plugin release gets a written manual check in Obsidian.
+						</p>
+						<h4>Limitation</h4>
+						<p>
+							Replies are only as good and as fast as the models your computer can run. Optional cloud replies through <a href="#hailiq">HailIQ</a> are in progress for v1.2; local stays the private option. It never touches rules or dice, by design.
+						</p>
+					</div>
+					<div class="card-links">
+						<a href="https://github.com/BobbyJoeCool/LoreIQ" target="_blank" rel="noopener noreferrer" class="repo-card"><h5>LoreIQ source</h5></a>
+					</div>
+					<div class="project-gallery" aria-label="LoreIQ screenshots">
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/chat.webp" data-caption="LoreIQ: Chat: a reply about the campaign's lore, with the notes it used listed underneath">
+							<img src="Assets/projects/loreiq/chat-thumb.webp" alt="Chat reply with the notes it used" width="520" height="325" loading="lazy" />
+						</button>
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/live.webp" data-caption="LoreIQ: Live: the quick buttons and their feed of cards">
+							<img src="Assets/projects/loreiq/live-thumb.webp" alt="Live tab with quick buttons and the feed" width="520" height="325" loading="lazy" />
+						</button>
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/phone-live.webp" data-caption="LoreIQ: Live on a phone, buttons in thumb reach">
+							<img src="Assets/projects/loreiq/phone-live-thumb.webp" alt="Live tab on a phone" width="278" height="473" loading="lazy" />
+						</button>
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/prep.webp" data-caption="LoreIQ: A new chat's quick start and the Prep actions">
+							<img src="Assets/projects/loreiq/prep-thumb.webp" alt="New chat with quick buttons and Prep actions" width="520" height="325" loading="lazy" />
+						</button>
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/lore.webp" data-caption="LoreIQ: Lore: entries with filters, search and the Obsidian vault panel">
+							<img src="Assets/projects/loreiq/lore-thumb.webp" alt="Lore tab with entries and the vault panel" width="520" height="325" loading="lazy" />
+						</button>
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/lore-entry.webp" data-caption="LoreIQ: A lore entry: its fields, notes and the entries that link to it">
+							<img src="Assets/projects/loreiq/lore-entry-thumb.webp" alt="A lore entry with fields and links" width="520" height="325" loading="lazy" />
+						</button>
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/history.webp" data-caption="LoreIQ: History: saved chats and Live days, newest first">
+							<img src="Assets/projects/loreiq/history-thumb.webp" alt="History of saved chats" width="520" height="325" loading="lazy" />
 						</button>
 					</div>
 				</article>
@@ -146,7 +267,7 @@
 						<img src="Assets/icons/Tech-Icons/MySQL.png" alt="" title="MySQL" width="52" height="52" loading="lazy" />
 						<img src="Assets/icons/Tech-Icons/Playwright.svg" alt="" title="Playwright" width="52" height="52" loading="lazy" />
 					</div>
-					<h3>PalletIQ</h3>
+					<h3 class="app-title"><img class="app-icon" src="Assets/projects/palletiq/icon.webp" alt="" width="64" height="64" />PalletIQ</h3>
 					<p class="project-status">
 						<span class="status-badge active">Active development</span>
 						Floor app v1.11.1 · API v1.4.0 · Manager app v1.0.0 · Solo project
@@ -263,10 +384,10 @@
 						<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="52" height="52" loading="lazy" />
 						<img src="Assets/icons/Tech-Icons/Vite.svg" alt="" title="Vite / Vitest" width="52" height="52" loading="lazy" />
 					</div>
-					<h3>ScribeIQ</h3>
+					<h3 class="app-title"><img class="app-icon" src="Assets/projects/scribeiq/icon.webp" alt="" width="64" height="64" />ScribeIQ</h3>
 					<p class="project-status">
 						<span class="status-badge stable">Stable</span>
-						v1.0.2 · macOS on Apple Silicon · Solo project
+						v1.2.0 · macOS on Apple Silicon · Solo project
 					</p>
 					<figure class="demo-video" data-src="Assets/projects/scribeiq/demo.mp4" hidden>
 						<figcaption>Demo: recording a call and opening the speaker-labeled transcript (silent).</figcaption>
@@ -284,10 +405,11 @@
 							<li><strong>Two tracks, not one mix.</strong> A small Swift helper on Apple's ScreenCaptureKit records the mic and one chosen app's audio on a shared clock. My lines are labeled by which track they came from, so speaker detection only runs on the other side of group calls.</li>
 							<li><strong>The server owns the recording state.</strong> FastAPI runs the state machine and supervises the helper over stdin/stdout. The UI's buttons follow the server, and if the app crashes the helper sees its input close, saves and exits.</li>
 							<li><strong>Local inference.</strong> MLX Whisper transcribes each track on the Mac after recording; pyannote splits the other side into speakers, and a speaker can be renamed everywhere with one click.</li>
+							<li><strong>Optional cloud engines, through my own gateway (v1.2).</strong> With a <a href="#hailiq">HailIQ</a> key, an Engine picker adds Groq (free, fast) and ElevenLabs (most accurate, labels speakers itself). Each call track is still sent separately so my lines stay labeled; long Groq files are split and stitched, silences are cut first so Whisper doesn't invent text, and a cloud failure offers to rerun on Local. Local stays the default.</li>
 							<li><strong>Local-only server.</strong> It listens on 127.0.0.1 and checks the Host and Origin headers, so another web page can't start or stop a recording.</li>
 						</ul>
 						<h4>Stack</h4>
-						<p>Python, FastAPI, WebSockets, React, TypeScript, Vite, Vitest, MLX Whisper, pyannote.audio, pywebview; integrates a Swift + ScreenCaptureKit helper</p>
+						<p>Python, FastAPI, WebSockets, React, TypeScript, Vite, Vitest, MLX Whisper, pyannote.audio, pywebview; integrates a Swift + ScreenCaptureKit helper; optional Groq and ElevenLabs engines through HailIQ</p>
 						<h4>How it's verified</h4>
 						<p>
 							Python tests cover track merging, the recording state machine, the
@@ -325,109 +447,291 @@
 					</div>
 				</article>
 
-				<!-- Moffat Bay Marina -->
-				<article class="language-card project-card" id="moffat-bay">
+				<!-- VoiceWrightIQ -->
+				<article class="language-card project-card" id="voicewright">
 					<div class="tech-stack" aria-hidden="true">
-						<img src="Assets/icons/Language-Icons/Java.png" alt="" title="Java / Jakarta EE" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Language-Icons/JSP.png" alt="" title="JSP / JSTL" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Tech-Icons/MySQL.png" alt="" title="MySQL" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Tech-Icons/Azure.png" alt="" title="Azure App Service" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Language-Icons/Python.png" alt="" title="Python" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Language-Icons/FastAPI.png" alt="" title="FastAPI" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Language-Icons/JavaScript.png" alt="" title="JavaScript" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Language-Icons/HTML5.png" alt="" title="HTML" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Language-Icons/CSS3.png" alt="" title="CSS" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Tech-Icons/Playwright.svg" alt="" title="Playwright" width="52" height="52" loading="lazy" />
+						<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="" title="GitHub Actions" width="52" height="52" loading="lazy" />
 					</div>
-					<h3>Moffat Bay Marina</h3>
+					<h3 class="app-title"><img class="app-icon" src="Assets/projects/voicewright/icon.webp" alt="" width="64" height="64" />VoiceWrightIQ</h3>
 					<p class="project-status">
-						<span class="status-badge live">Live</span>
-						Team capstone (CSD 460) · Team lead
+						<span class="status-badge stable">Stable</span>
+						v1.1.0 · Runs locally on a Mac · Solo project
 					</p>
 					<div class="case-study">
 						<h4>Problem</h4>
 						<p>
-							The capstone brief: a booking site for a fictional marina on
-							Joviedsa Island where visitors register, sign in, and reserve one
-							of 72 slips across three docks.
+							Narration with real emotion and sound effects usually means a paid cloud service. VoiceWrightIQ does it on the Mac, with free and open-source models and a voice you describe in words.
 						</p>
 						<h4>My role</h4>
-						<p>Team lead on a team of four.</p>
+						<p>
+							Solo: design, Python back end, model integration, web page and tests. It was called Voicewright before v1.1.
+						</p>
 						<h4>What I built</h4>
 						<ul>
-							<li><strong>Process:</strong> set up page contracts and role rotation so four people could build pages in parallel.</li>
-							<li><strong>Front end:</strong> Registration, Reservation (Book a Slip), and My Fleet.</li>
-							<li><strong>Back end:</strong> Login, and Edit User Info / Register a Boat.</li>
-							<li><strong>Database:</strong> we designed the first version together; after that I owned all database management, including keeping the ERD current.</li>
-							<li><strong>Deployment:</strong> Azure App Service with Azure Database for MySQL.</li>
+							<li><strong>Voice design.</strong> Describe a voice, and Qwen3-TTS designs a neutral clip plus one preset per emotion. Review it take by take: regenerate, retune, or roll back to an earlier take.</li>
+							<li><strong>Tagged scripts.</strong> <code>[angry]</code> changes the emotion and <code>{thunder}</code> plays a sound. Check reports every problem at once, then Chatterbox (on MLX) speaks each line and the app assembles one WAV with even volume.</li>
+							<li><strong>A sound library</strong> filled from Freesound, with each sound's credit and license stored beside it.</li>
+							<li><strong>Optional cloud engines (v1.1), through <a href="#hailiq">HailIQ</a>.</strong> A "Run on" picker says what each engine does with your text. The Mac stays the default, and a failed cloud job says why instead of quietly switching engines.</li>
 						</ul>
 						<h4>Stack</h4>
-						<p>Java, Jakarta EE, JSP, JSTL, MySQL, Maven, Apache Tomcat, Azure App Service</p>
+						<p>Python, FastAPI, JavaScript, HTML, CSS, Qwen3-TTS, Chatterbox (MLX), pytest, Playwright, GitHub Actions</p>
 						<h4>How it's verified</h4>
 						<p>
-							JUnit tests for the shared validation rules run on every Maven
-							build, and each page has a written functional test plan with
-							results. We promoted builds through separate Dev, QA and
-							Production environments.
+							456 unit tests and 75 Playwright browser tests on fake models run in GitHub Actions on every pull request, and an offline smoke test runs the real models. The v1 QA pass checked all 61 user stories against the running app.
 						</p>
 						<h4>Limitation</h4>
 						<p>
-							It's a team project: the pages not listed above were built by my
-							teammates. The Azure instance sleeps when idle, so the first visit
-							can take up to a minute to load; moving it to
-							<a href="#voyager">Voyager</a> is planned, which will fix that.
+							The local models need a Mac, about 12 GB of downloads and some patience. The tests check lengths, formats and playback, not how the audio sounds; that still takes ears.
 						</p>
 					</div>
 					<div class="card-links">
-						<a href="https://moffatbay-blueteam-ac9638.azurewebsites.net/" target="_blank" rel="noopener noreferrer" class="repo-card pages"><h5>Visit Moffat Bay Marina</h5></a>
-						<a href="https://github.com/BobbyJoeCool/csd460-blueteam" target="_blank" rel="noopener noreferrer" class="repo-card"><h5>Moffat Bay team repo</h5></a>
+						<a href="https://github.com/BobbyJoeCool/VoiceWrightIQ" target="_blank" rel="noopener noreferrer" class="repo-card"><h5>VoiceWrightIQ source</h5></a>
+						<a href="https://github.com/BobbyJoeCool/VoiceWrightIQ/blob/main/docs/media/sample-output.wav" target="_blank" rel="noopener noreferrer" class="repo-card"><h5>Hear a sample (WAV)</h5></a>
 					</div>
-					<div class="project-gallery" aria-label="Moffat Bay Marina screenshots">
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/home.webp" data-caption="Moffat Bay Marina: Home page with the Book a Slip call to action">
-							<img src="Assets/projects/moffat-bay/home-thumb.webp" alt="Home page with the Book a Slip call to action" width="520" height="325" loading="lazy" />
+					<div class="project-gallery" aria-label="VoiceWrightIQ screenshots">
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/voicewright/scripts-area.webp" data-caption="VoiceWrightIQ: Scripts: a tagged script with emotion changes and a sound, and the finished output">
+							<img src="Assets/projects/voicewright/scripts-area-thumb.webp" alt="Scripts area with a tagged script and its output" width="520" height="325" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/register.webp" data-caption="Moffat Bay Marina: Account registration form with live password rules">
-							<img src="Assets/projects/moffat-bay/register-thumb.webp" alt="Account registration form with live password rules" width="520" height="325" loading="lazy" />
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/voicewright/voices.webp" data-caption="VoiceWrightIQ: Voices: design a voice from a description, then review each emotion">
+							<img src="Assets/projects/voicewright/voices-thumb.webp" alt="Voices area with a draft voice under review" width="520" height="325" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/reservation.webp" data-caption="Moffat Bay Marina: Reserve Your Slip page, prompting the visitor to sign in">
-							<img src="Assets/projects/moffat-bay/reservation-thumb.webp" alt="Reserve Your Slip page, prompting the visitor to sign in" width="520" height="325" loading="lazy" />
-						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/about.webp" data-caption="Moffat Bay Marina: About page for the marina">
-							<img src="Assets/projects/moffat-bay/about-thumb.webp" alt="About page for the marina" width="520" height="325" loading="lazy" />
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/voicewright/sounds.webp" data-caption="VoiceWrightIQ: Sounds: the local library and a Freesound search, with credits and licenses">
+							<img src="Assets/projects/voicewright/sounds-thumb.webp" alt="Sounds area with the library and a search result" width="520" height="325" loading="lazy" />
 						</button>
 					</div>
 				</article>
+			</section>
 
-				<!-- Family Passport Map -->
-				<article class="language-card project-card" id="family-passport-map">
-					<div class="tech-stack" aria-hidden="true">
-						<img src="Assets/icons/Language-Icons/TypeScript.png" alt="" title="TypeScript" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Tech-Icons/Tailwind.svg" alt="" title="Tailwind CSS" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Language-Icons/NodeJS.png" alt="" title="Node.js / Express" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Tech-Icons/Prisma.png" alt="" title="Prisma" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Tech-Icons/SQLite.png" alt="" title="SQLite" width="52" height="52" loading="lazy" />
-						<img src="Assets/icons/Tech-Icons/Docker.png" alt="" title="Docker (on Voyager)" width="52" height="52" loading="lazy" />
+			<!-- ===================== MORE APPS ===================== -->
+			<h2 class="group-heading" id="more-apps">More apps</h2>
+			<p class="group-intro">More apps, live or still in development.</p>
+			<div class="expand-list two-up">
+				<details class="expand-card" id="dragonledger">
+					<summary>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/dragonledger/icon.webp" alt="" width="64" height="64" />DragonLedger</h3>
+						<p class="summary-meta"><span class="status-badge active">Active development</span> Heroes, nearing v1.0 · DatabaseApp v2.0.0</p>
+						<p>Two D&amp;D apps: Heroes, a character sheet for iPad and iPhone that does the 2024 rules math for you, and DatabaseApp, a desktop library of 5e and 5.5e content.</p>
+						<div class="badge-row" aria-hidden="true">
+							<img src="Assets/icons/Language-Icons/TypeScript.png" alt="" title="TypeScript" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/React.png" alt="" title="React Native (Expo) and React" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/SQLite.png" alt="" title="SQLite" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/NodeJS.png" alt="" title="Node.js / Express" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Prisma.png" alt="" title="Prisma" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Electron.svg" alt="" title="Electron" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="" title="GitHub Actions" width="32" height="32" loading="lazy" />
+						</div>
+					</summary>
+					<div class="expand-body">
+						<h4>Heroes: the character app</h4>
+						<p>
+							A local-first React Native app, designed for a tablet at the game
+							table. Tap any number to roll it; long-press it to see where it
+							comes from. In December 2026 I rebuilt the whole interface from a
+							written design spec, one tested phase at a time. It isn't in the App
+							Store yet: the v1.0 review and store release are what's left.
+						</p>
+						<ul>
+							<li>One sheet for every screen: up to three panes on an iPad, one on a phone, each showing Character, Stats, Spells, Inventory or Notes; drag a tab onto a pane to move it</li>
+							<li>The rules do the math: conditions, exhaustion, carrying weight and class features change the numbers and say why</li>
+							<li>Character Builder for levels 1 to 20 with multiclassing, and a Level up flow that lets choices wait until later</li>
+							<li>Combat bar, dice roller and roll history, where damage, rests and level-ups can be undone</li>
+							<li>Compendium of the 2024 SRD (339 spells, 331 monsters), stored on the device after the first download</li>
+							<li>Imports characters from Fight Club 5e, Character Craft and its own JSON, with a step to fix anything that didn't match</li>
+						</ul>
+						<h4>How Heroes is verified</h4>
+						<p>
+							1,457 Jest tests cover the rules engine, importers, database schema
+							and screens, and run with type checks in GitHub Actions on every pull
+							request. 27 Maestro end-to-end flows drive the app in an iOS
+							simulator, and must pass before a phase or version is merged.
+						</p>
+						<h4>DatabaseApp: the content library</h4>
+						<p>
+							A single-user Electron app that stores spells, classes, races,
+							backgrounds, conditions, items, monsters and feats. Content comes
+							from the Open5e API, a compendium XML file, JSON, or by hand, each
+							import under its own named source that can be refreshed on its own.
+						</p>
+						<ul>
+							<li>Browse and filter 8 content types by source, edition and type-specific attributes</li>
+							<li>Every entry flagged as 5e or 5.5e, with an edition toggle on Browse (v2.0.0)</li>
+							<li>Open5e import with live progress over server-sent events, and a compendium import that never overwrites edited entries</li>
+							<li>Homebrew copies and in-place corrections, with shared Zod validation on client and server</li>
+						</ul>
+						<h4>Stack</h4>
+						<p>Heroes: React Native, Expo, TypeScript, SQLite, Zustand, Reanimated, Jest, Maestro, GitHub Actions. DatabaseApp: React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Prisma, SQLite, Zod, Electron, Vitest, Playwright.</p>
+						<p class="card-links">
+							<a href="https://github.com/BobbyJoeCool/DragonLedger_Heroes" target="_blank" rel="noopener noreferrer">Heroes source →</a>
+							<a href="https://github.com/BobbyJoeCool/DragonLedger_DatabaseApp" target="_blank" rel="noopener noreferrer">DatabaseApp source →</a>
+						</p>
+						<div class="project-gallery" aria-label="DragonLedger screenshots">
+							<p class="gallery-label">Heroes (iPad and iPhone)</p>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/heroes/sheet.webp" data-caption="DragonLedger Heroes: The character sheet on an iPad: three panes, each showing any tab (Parchment theme)">
+								<img src="Assets/projects/dragonledger/heroes/sheet-thumb.webp" alt="Character sheet with Character, Spells and Stats panes" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/heroes/grimoire.webp" data-caption="DragonLedger Heroes: The same sheet in the Grimoire theme">
+								<img src="Assets/projects/dragonledger/heroes/grimoire-thumb.webp" alt="Character sheet in the dark Grimoire theme" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/heroes/combat.webp" data-caption="DragonLedger Heroes: In combat: round, actions, movement and End turn above the sheet">
+								<img src="Assets/projects/dragonledger/heroes/combat-thumb.webp" alt="Character sheet with the combat bar" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/heroes/compendium.webp" data-caption="DragonLedger Heroes: Compendium: categories, search and the full entry side by side">
+								<img src="Assets/projects/dragonledger/heroes/compendium-thumb.webp" alt="Compendium open to the Fireball spell" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/heroes/home.webp" data-caption="DragonLedger Heroes: Home: characters as trading cards">
+								<img src="Assets/projects/dragonledger/heroes/home-thumb.webp" alt="Home screen with four sample characters" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/heroes/phone-character.webp" data-caption="DragonLedger Heroes: Character pane on an iPhone">
+								<img src="Assets/projects/dragonledger/heroes/phone-character-thumb.webp" alt="Character pane on a phone" width="278" height="604" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/heroes/phone-spells.webp" data-caption="DragonLedger Heroes: Spells pane on an iPhone">
+								<img src="Assets/projects/dragonledger/heroes/phone-spells-thumb.webp" alt="Spells pane on a phone" width="278" height="604" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/heroes/phone-inventory.webp" data-caption="DragonLedger Heroes: Inventory on an iPhone: money, carrying capacity and equipment">
+								<img src="Assets/projects/dragonledger/heroes/phone-inventory-thumb.webp" alt="Inventory pane on a phone" width="278" height="604" loading="lazy" />
+							</button>
+							<p class="gallery-label">DatabaseApp (desktop)</p>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/browse-monsters.webp" data-caption="DragonLedger DatabaseApp: Browse: Monsters list with filters, edition toggle, and multi-select actions">
+								<img src="Assets/projects/dragonledger/browse-monsters-thumb.webp" alt="Monsters list with filters and edition toggle" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/monster.webp" data-caption="DragonLedger DatabaseApp: Monster stat block (Parchment theme): Adult Red Dragon">
+								<img src="Assets/projects/dragonledger/monster-thumb.webp" alt="Adult Red Dragon stat block" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/monster-dark.webp" data-caption="DragonLedger DatabaseApp: The same stat block in dark mode">
+								<img src="Assets/projects/dragonledger/monster-dark-thumb.webp" alt="Adult Red Dragon stat block in dark mode" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/spell.webp" data-caption="DragonLedger DatabaseApp: Spell detail with scaling: Fireball">
+								<img src="Assets/projects/dragonledger/spell-thumb.webp" alt="Fireball spell detail" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/class.webp" data-caption="DragonLedger DatabaseApp: Class detail with features: Wizard">
+								<img src="Assets/projects/dragonledger/class-thumb.webp" alt="Wizard class detail" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/create.webp" data-caption="DragonLedger DatabaseApp: Create hub: hand-built forms per content type">
+								<img src="Assets/projects/dragonledger/create-thumb.webp" alt="Create a new spell form" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/edit.webp" data-caption="DragonLedger DatabaseApp: Editing an existing entry">
+								<img src="Assets/projects/dragonledger/edit-thumb.webp" alt="Edit monster form" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/sources.webp" data-caption="DragonLedger DatabaseApp: Source management">
+								<img src="Assets/projects/dragonledger/sources-thumb.webp" alt="Sources screen" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/import.webp" data-caption="DragonLedger DatabaseApp: Import wizard: Open5e, Compendium XML, or JSON">
+								<img src="Assets/projects/dragonledger/import-thumb.webp" alt="Import screen" width="520" height="325" loading="lazy" />
+							</button>
+						</div>
 					</div>
-					<h3>Family Passport Map</h3>
-					<p class="project-status">
-						<span class="status-badge live">Live</span>
-						v2.5.0 · Solo project
-					</p>
-					<div class="case-study">
-						<h4>Problem</h4>
+				</details>
+
+				<details class="expand-card" id="fitiq">
+					<summary>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/fitiq/icon.webp" alt="" width="64" height="64" />FitIQ</h3>
+						<p class="summary-meta"><span class="status-badge live">Live</span> v1.5.5 · Public demo</p>
+						<p>A workout and progress tracker for a small household, with privacy enforced in Postgres by Row Level Security instead of a custom backend.</p>
+						<div class="badge-row" aria-hidden="true">
+							<img src="Assets/icons/Language-Icons/TypeScript.png" alt="" title="TypeScript" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Vite.svg" alt="" title="Vite" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/SQL.png" alt="" title="Supabase (Auth + PostgreSQL)" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Playwright.svg" alt="" title="Playwright" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="" title="GitHub Actions" width="32" height="32" loading="lazy" />
+						</div>
+					</summary>
+					<div class="expand-body">
+						<p>
+							My household wanted one place to plan workouts, log sets on a
+							phone mid-workout, and track progress, with each person's data
+							private and no hosting bill.
+						</p>
+						<h4>Highlights</h4>
+						<ul>
+							<li>An installable PWA in React and TypeScript on GitHub Pages. The browser talks straight to Supabase Auth and Postgres; there's no custom backend.</li>
+							<li>Privacy enforced in the database: Row Level Security on every table, plus ownership triggers so no row can point at another person's data.</li>
+							<li>An 876-exercise library, reusable plans, and one-handed set logging that saves each set the moment it's completed, so a sleeping phone loses nothing.</li>
+							<li>History, personal records, weight and measurement charts, and a public demo account that reseeds every week.</li>
+						</ul>
+						<h4>How it's verified</h4>
+						<p>
+							A two-account RLS test checks every table, including cross-parent
+							cases (188 checks). Playwright end-to-end tests of the main flows
+							run in GitHub Actions against a local Supabase stack.
+						</p>
+						<h4>Limitation</h4>
+						<p>
+							With no backend of my own, any rule beyond "this row is yours" has
+							to live in Postgres policies and triggers. It runs within the free
+							tiers of my current deployment, which caps how far it can grow.
+						</p>
+						<h4>Stack</h4>
+						<p>React, TypeScript, Vite, Supabase (Auth + PostgreSQL), Playwright, GitHub Actions, GitHub Pages</p>
+						<p class="demo-login">
+							Demo login: <code>demo@bobbyjoecool.dev</code> / <code>try-fitiq-demo</code>
+						</p>
+						<p class="card-links">
+							<a href="https://fitiq.bobbyjoecool.dev" target="_blank" rel="noopener noreferrer">Try the FitIQ demo →</a>
+							<a href="https://github.com/BobbyJoeCool/FitIQ" target="_blank" rel="noopener noreferrer">FitIQ source →</a>
+							<a href="https://github.com/BobbyJoeCool/FitIQ/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">FitIQ architecture notes →</a>
+						</p>
+						<div class="project-gallery" aria-label="FitIQ screenshots">
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/demo.webp" data-caption="FitIQ: Demo: choosing Leg Day, logging two sets with the rest timer, moving to the next exercise, and opening Progress">
+								<img src="Assets/projects/fitiq/demo-thumb.webp" alt="Animated demo of logging a workout" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/dashboard.webp" data-caption="FitIQ: Dashboard with the next workout, this week, and latest weight">
+								<img src="Assets/projects/fitiq/dashboard-thumb.webp" alt="Dashboard with the next workout, this week, and latest weight" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/workout.webp" data-caption="FitIQ: Logging a set: Barbell Squat with last time, set 2 of 3, and the rest timer">
+								<img src="Assets/projects/fitiq/workout-thumb.webp" alt="Barbell Squat set logging with the rest timer" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/progress.webp" data-caption="FitIQ: Weight over time chart for 90 days">
+								<img src="Assets/projects/fitiq/progress-thumb.webp" alt="Weight over time chart" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/library.webp" data-caption="FitIQ: Exercise library filtered to barbell quadriceps exercises">
+								<img src="Assets/projects/fitiq/library-thumb.webp" alt="Exercise library with filters" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/plan.webp" data-caption="FitIQ: Plan builder: Leg Day with targets and rest">
+								<img src="Assets/projects/fitiq/plan-thumb.webp" alt="Leg Day plan with targets and rest" width="520" height="325" loading="lazy" />
+							</button>
+						</div>
+					</div>
+				</details>
+
+				<details class="expand-card" id="family-passport-map">
+					<summary>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/family-passport-map/icon.webp" alt="" width="64" height="64" />Family Passport Map</h3>
+						<p class="summary-meta"><span class="status-badge live">Live</span> v2.6.1 · Self-hosted on Voyager</p>
+						<p>Tracks which US states and countries each family member has visited, with a color per person and side-by-side maps.</p>
+						<div class="badge-row" aria-hidden="true">
+							<img src="Assets/icons/Language-Icons/TypeScript.png" alt="" title="TypeScript" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Tailwind.svg" alt="" title="Tailwind CSS" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/NodeJS.png" alt="" title="Node.js / Express" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Prisma.png" alt="" title="Prisma" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/SQLite.png" alt="" title="SQLite" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Docker.png" alt="" title="Docker (on Voyager)" width="32" height="32" loading="lazy" />
+						</div>
+					</summary>
+					<div class="expand-body">
 						<p>
 							My family wanted to see who has been to which states and
 							countries, on a phone or a laptop, without anyone else seeing their
 							photos or travel.
 						</p>
-						<h4>My role</h4>
-						<p>Solo: design, build, tests and deployment.</p>
-						<h4>What I built</h4>
+						<h4>Highlights</h4>
 						<ul>
 							<li>Interactive US and world maps (195 countries, one continent at a time); click a place to mark it visited for the selected person.</li>
 							<li>A color and profile picture per person, "n/50 states" and "n/195 countries" counters, a side-by-side Compare view, and a List view.</li>
 							<li>Sign in with Microsoft, Google, GitHub or a passkey, and add or remove methods on a Sign-in methods page. Each account sees only the People it owns (up to 10), and photos are shrunk to small avatars served only to their owner.</li>
 							<li>A guest demo on GitHub Pages: the same app running in the browser against an in-browser fake API, with a made-up family.</li>
+							<li>Both maps have a keyboard checklist, so places can be marked without a pointer (v2.6).</li>
+							<li>Removing a photo, a person or an account deletes the stored photo files too (v2.6).</li>
 							<li>Installable as a PWA on phone, tablet and desktop.</li>
 							<li>Hosted in Docker on my home server, <a href="#voyager">Voyager</a>, since v2.5.0 (moved from Azure App Service).</li>
 						</ul>
-						<h4>Stack</h4>
-						<p>React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Prisma, SQLite, WebAuthn (passkeys), Playwright, Docker, Cloudflare Tunnel, GitHub Pages</p>
 						<h4>How it's verified</h4>
 						<p>
 							Server tests for every sign-in method (passkeys checked with a
@@ -443,48 +747,45 @@
 							internet does. Sharing People between accounts (Link and Join) is
 							next.
 						</p>
+						<h4>Stack</h4>
+						<p>React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Prisma, SQLite, WebAuthn (passkeys), Playwright, Docker, Cloudflare Tunnel, GitHub Pages</p>
+						<p class="demo-login">
+							No account needed for the guest demo: it runs in your browser with a
+							made-up family, and reloading starts over.
+						</p>
+						<p class="card-links">
+							<a href="https://bobbyjoecool.github.io/FamilyPassportMap/" target="_blank" rel="noopener noreferrer">Try the guest demo →</a>
+							<a href="https://passport.bobbyjoecool.dev" target="_blank" rel="noopener noreferrer">Visit Family Passport Map →</a>
+							<a href="https://github.com/BobbyJoeCool/FamilyPassportMap" target="_blank" rel="noopener noreferrer">Family Passport Map source →</a>
+						</p>
+						<div class="project-gallery" aria-label="Family Passport Map screenshots">
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/us-map.webp" data-caption="Family Passport Map: US map with visited states colored by family member">
+								<img src="Assets/projects/family-passport-map/us-map-thumb.webp" alt="US map with visited states colored by family member" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/world-map.webp" data-caption="Family Passport Map: World map, explored one continent at a time">
+								<img src="Assets/projects/family-passport-map/world-map-thumb.webp" alt="World map, explored one continent at a time" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/us-compare.webp" data-caption="Family Passport Map: Compare view with family members' maps side by side">
+								<img src="Assets/projects/family-passport-map/us-compare-thumb.webp" alt="Compare view with family members' maps side by side" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/us-list.webp" data-caption="Family Passport Map: List view with profile-picture icons and state counters">
+								<img src="Assets/projects/family-passport-map/us-list-thumb.webp" alt="US list view" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/people.webp" data-caption="Family Passport Map: People page for managing family members">
+								<img src="Assets/projects/family-passport-map/people-thumb.webp" alt="People page" width="520" height="325" loading="lazy" />
+							</button>
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/mobile.webp" data-caption="Family Passport Map: Installed as a PWA on a phone">
+								<img src="Assets/projects/family-passport-map/mobile-thumb.webp" alt="Installed as a PWA on a phone" width="520" height="325" loading="lazy" />
+							</button>
+						</div>
 					</div>
-					<p class="demo-login">
-						No account needed for the guest demo: it runs in your browser with a
-						made-up family, and reloading starts over.
-					</p>
-					<div class="card-links">
-						<a href="https://bobbyjoecool.github.io/FamilyPassportMap/" target="_blank" rel="noopener noreferrer" class="repo-card pages"><h5>Try the guest demo</h5></a>
-						<a href="https://passport.bobbyjoecool.dev" target="_blank" rel="noopener noreferrer" class="repo-card pages"><h5>Visit Family Passport Map</h5></a>
-						<a href="https://github.com/BobbyJoeCool/FamilyPassportMap" target="_blank" rel="noopener noreferrer" class="repo-card"><h5>Family Passport Map source</h5></a>
-					</div>
-					<div class="project-gallery" aria-label="Family Passport Map screenshots">
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/us-map.webp" data-caption="Family Passport Map: US map with visited states colored by family member">
-							<img src="Assets/projects/family-passport-map/us-map-thumb.webp" alt="US map with visited states colored by family member" width="520" height="325" loading="lazy" />
-						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/world-map.webp" data-caption="Family Passport Map: World map, explored one continent at a time">
-							<img src="Assets/projects/family-passport-map/world-map-thumb.webp" alt="World map, explored one continent at a time" width="520" height="325" loading="lazy" />
-						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/us-compare.webp" data-caption="Family Passport Map: Compare view with family members' maps side by side">
-							<img src="Assets/projects/family-passport-map/us-compare-thumb.webp" alt="Compare view with family members' maps side by side" width="520" height="325" loading="lazy" />
-						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/us-list.webp" data-caption="Family Passport Map: List view with profile-picture icons and state counters">
-							<img src="Assets/projects/family-passport-map/us-list-thumb.webp" alt="US list view" width="520" height="325" loading="lazy" />
-						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/people.webp" data-caption="Family Passport Map: People page for managing family members">
-							<img src="Assets/projects/family-passport-map/people-thumb.webp" alt="People page" width="520" height="325" loading="lazy" />
-						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/mobile.webp" data-caption="Family Passport Map: Installed as a PWA on a phone">
-							<img src="Assets/projects/family-passport-map/mobile-thumb.webp" alt="Installed as a PWA on a phone" width="520" height="325" loading="lazy" />
-						</button>
-					</div>
-				</article>
-			</section>
+				</details>
 
-			<!-- ===================== MORE APPS ===================== -->
-			<h2 class="group-heading" id="more-apps">More apps</h2>
-			<p class="group-intro">Finished or in-use apps that didn't make the featured list.</p>
-			<div class="expand-list two-up">
 				<details class="expand-card" id="lensiq">
 					<summary>
-						<h3>LensIQ</h3>
-						<p class="summary-meta"><span class="status-badge live">Live</span> v1.1.0 · Self-hosted on Voyager</p>
-						<p>Self-hosted dashboards for Notion: tables, boards, charts and calendars over Notion databases, edited in place and written straight back to Notion.</p>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/lensiq/icon.webp" alt="" width="64" height="64" />LensIQ</h3>
+						<p class="summary-meta"><span class="status-badge live">Live</span> v1.5.0 · Self-hosted on Voyager</p>
+						<p>Self-hosted dashboards for Notion: tables, boards, charts, calendars and timelines over Notion databases, edited in place and written straight back to Notion.</p>
 						<div class="badge-row" aria-hidden="true">
 							<img src="Assets/icons/Language-Icons/TypeScript.png" alt="" title="TypeScript" width="32" height="32" loading="lazy" />
 							<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="32" height="32" loading="lazy" />
@@ -506,10 +807,15 @@
 						</p>
 						<h4>Highlights</h4>
 						<ul>
-							<li>Table, board, chart and calendar views per database, each with its own filters and sorts</li>
+							<li>Table, board, chart, calendar and timeline views per database, each with its own filters and sorts</li>
+							<li>Timelines: one bar per row in lanes, with overlay markers pulled from other databases, and zoom up to 16× (v1.5)</li>
+							<li>Chart break-outs (v1.5): split one category into parts by condition, such as Submitted into this week, last week and older</li>
+							<li>Sidebar folders for databases (v1.5)</li>
+							<li>Conditional highlighting and row colors on tables, and value labels and totals on charts</li>
 							<li>Dashboards mixing views from any databases, in a grid that stacks to one column on a phone</li>
 							<li>Edits go straight to Notion; the API re-reads the page first, so a cell changed in Notion meanwhile is never silently overwritten</li>
 							<li>Rows cached in SQLite and refreshed every 60 seconds, with every Notion request going through one rate limiter</li>
+							<li>Scripted access: scripts and AI agents manage views and dashboards with a Cloudflare Access service token, and every write is logged with who made it</li>
 							<li>A public demo: the same React app answering its API calls in the browser from fictional data</li>
 						</ul>
 						<h4>How it's verified</h4>
@@ -549,110 +855,56 @@
 					</div>
 				</details>
 
-				<details class="expand-card" id="dragonledger">
+				<details class="expand-card" id="tldr-reader">
 					<summary>
-						<h3>DragonLedger</h3>
-						<p class="summary-meta"><span class="status-badge active">Active development</span> DatabaseApp v2.0.0</p>
-						<p>A desktop app for storing, searching and editing D&amp;D 5e and 5.5e content, packaged with Electron.</p>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/tldr-reader/icon.webp" alt="" width="64" height="64" />TLDR Reader</h3>
+						<p class="summary-meta"><span class="status-badge live">Live</span> v3.0.0 · Invite-only, self-hosted on Voyager</p>
+						<p>A personal reader for the TLDR newsletter: browse by day and edition, flag items to a reading list, and save favorites.</p>
 						<div class="badge-row" aria-hidden="true">
 							<img src="Assets/icons/Language-Icons/TypeScript.png" alt="" title="TypeScript" width="32" height="32" loading="lazy" />
 							<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="32" height="32" loading="lazy" />
 							<img src="Assets/icons/Language-Icons/NodeJS.png" alt="" title="Node.js / Express" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/Prisma.png" alt="" title="Prisma" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/SQLite.png" alt="" title="SQLite" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/Electron.svg" alt="" title="Electron" width="32" height="32" loading="lazy" />
-						</div>
-					</summary>
-					<div class="expand-body">
-						<p>
-							Stores spells, classes, races, backgrounds, conditions, items,
-							monsters and feats. Content is bulk-imported from the Open5e API or
-							a compendium XML file, uploaded as JSON, or entered by hand, with
-							each import kept under its own named source that can be refreshed
-							on its own.
-						</p>
-						<h4>Highlights</h4>
-						<ul>
-							<li>Browse and filter 8 content types by source, edition and type-specific attributes</li>
-							<li>Every entry flagged as 5e or 5.5e, with an edition toggle on Browse (v2.0.0)</li>
-							<li>Open5e import with live progress over server-sent events</li>
-							<li>Additive-only compendium import that never overwrites edited entries</li>
-							<li>Homebrew copies and in-place corrections, with shared Zod validation on client and server</li>
-						</ul>
-						<h4>Stack</h4>
-						<p>React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Prisma, SQLite, Zod, Electron, Playwright</p>
-						<p class="card-links"><a href="https://github.com/BobbyJoeCool/DragonLedger_DatabaseApp" target="_blank" rel="noopener noreferrer">DragonLedger source →</a></p>
-						<div class="project-gallery" aria-label="DragonLedger screenshots">
-							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/browse-monsters.webp" data-caption="DragonLedger: Browse: Monsters list with filters, edition toggle, and multi-select actions">
-								<img src="Assets/projects/dragonledger/browse-monsters-thumb.webp" alt="Monsters list with filters and edition toggle" width="520" height="325" loading="lazy" />
-							</button>
-							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/monster.webp" data-caption="DragonLedger: Monster stat block (Parchment theme): Adult Red Dragon">
-								<img src="Assets/projects/dragonledger/monster-thumb.webp" alt="Adult Red Dragon stat block" width="520" height="325" loading="lazy" />
-							</button>
-							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/monster-dark.webp" data-caption="DragonLedger: The same stat block in dark mode">
-								<img src="Assets/projects/dragonledger/monster-dark-thumb.webp" alt="Adult Red Dragon stat block in dark mode" width="520" height="325" loading="lazy" />
-							</button>
-							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/spell.webp" data-caption="DragonLedger: Spell detail with scaling: Fireball">
-								<img src="Assets/projects/dragonledger/spell-thumb.webp" alt="Fireball spell detail" width="520" height="325" loading="lazy" />
-							</button>
-							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/class.webp" data-caption="DragonLedger: Class detail with features: Wizard">
-								<img src="Assets/projects/dragonledger/class-thumb.webp" alt="Wizard class detail" width="520" height="325" loading="lazy" />
-							</button>
-							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/create.webp" data-caption="DragonLedger: Create hub: hand-built forms per content type">
-								<img src="Assets/projects/dragonledger/create-thumb.webp" alt="Create a new spell form" width="520" height="325" loading="lazy" />
-							</button>
-							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/edit.webp" data-caption="DragonLedger: Editing an existing entry">
-								<img src="Assets/projects/dragonledger/edit-thumb.webp" alt="Edit monster form" width="520" height="325" loading="lazy" />
-							</button>
-							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/sources.webp" data-caption="DragonLedger: Source management">
-								<img src="Assets/projects/dragonledger/sources-thumb.webp" alt="Sources screen" width="520" height="325" loading="lazy" />
-							</button>
-							<button type="button" class="gallery-thumb" data-full="Assets/projects/dragonledger/import.webp" data-caption="DragonLedger: Import wizard: Open5e, Compendium XML, or JSON">
-								<img src="Assets/projects/dragonledger/import-thumb.webp" alt="Import screen" width="520" height="325" loading="lazy" />
-							</button>
-						</div>
-					</div>
-				</details>
-
-				<details class="expand-card" id="tldr-reader">
-					<summary>
-						<h3>TLDR Reader</h3>
-						<p class="summary-meta"><span class="status-badge live">Live</span> v2.1.0 · New items each weekday</p>
-						<p>A personal reader for the TLDR newsletter: browse by day and edition, flag items to a reading list, and save favorites.</p>
-						<div class="badge-row" aria-hidden="true">
-							<img src="Assets/icons/Language-Icons/JavaScript.png" alt="" title="JavaScript" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Language-Icons/NodeJS.png" alt="" title="Node.js" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/Azure.png" alt="" title="Azure Static Web Apps / Functions" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/CosmosDB.png" alt="" title="Azure Cosmos DB" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/SQL.png" alt="" title="PostgreSQL" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Docker.png" alt="" title="Docker" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Cloudflare.svg" alt="" title="Cloudflare Access + Tunnel" width="32" height="32" loading="lazy" />
 							<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="" title="GitHub Actions" width="32" height="32" loading="lazy" />
 						</div>
 					</summary>
 					<div class="expand-body">
 						<p>
-							A deterministic Node.js pipeline, run each weekday morning by
-							GitHub Actions, collects the day's items from all 14 TLDR editions
-							and publishes them as static JSON. Reading-list
-							and saved-item state lives in Azure Cosmos DB behind Microsoft
-							sign-in.
+							A deterministic Node.js pipeline collects each weekday's items
+							from all 14 TLDR editions and publishes them as static JSON. In
+							v3.0 I moved it off Azure to <a href="#voyager">Voyager</a>: an
+							Express server on PostgreSQL replaced Azure Functions and Cosmos
+							DB with the same API, and the ingest runs as a cron job that
+							backfills any missed day from the last two weeks on its own.
 						</p>
 						<p class="boundary-note">
 							<strong>Content boundary:</strong> it stores each item's headline
 							and TLDR's short summary, with a link to the original article. I
-							built it for my own reading; it isn't affiliated with TLDR.
+							built it for my own reading; it isn't affiliated with TLDR, and
+							the live site is invite-only.
 						</p>
 						<h4>Highlights</h4>
 						<ul>
 							<li>Browse This Week and Last Week by day and newsletter edition</li>
-							<li>Archive calendar: pick any past date with items</li>
+							<li>Archive calendar: pick any past date with items, across year boundaries</li>
 							<li>Flag items to a Reading List; star them to save</li>
-							<li>Microsoft (Azure AD) sign-in with per-user state</li>
-							<li>Planned: edition and date filters and keyword search for saved items</li>
+							<li>Invite-only sign-in through Cloudflare Access (Google, an emailed one-time PIN, or a passkey), checked against an allow-list on every API request</li>
+							<li>Each push to main builds the server's Docker image on GitHub, so deploying is a pull on the server</li>
+							<li>Installs to a phone's home screen with its own icon</li>
 						</ul>
+						<h4>How it's verified</h4>
+						<p>
+							Vitest unit tests for the server (against a real Postgres via
+							PGlite), the ingest and backfill scripts and the migration, and
+							Playwright end-to-end tests that run the real server at desktop and
+							phone sizes against saved fixtures, never the live TLDR site.
+						</p>
 						<h4>Stack</h4>
-						<p>React, JavaScript, Vite, Node.js, Cheerio, Azure Static Web Apps, Azure Functions, Azure Cosmos DB, GitHub Actions</p>
+						<p>React, TypeScript, JavaScript, Vite, Node.js, Express, PostgreSQL, Cheerio, Docker, Cloudflare Access + Tunnel, GitHub Actions, Vitest, Playwright</p>
 						<p class="card-links">
-							<a href="https://happy-bush-0f619981e.7.azurestaticapps.net" target="_blank" rel="noopener noreferrer">Open TLDR Reader →</a>
+							<a href="https://tldr.bobbyjoecool.dev" target="_blank" rel="noopener noreferrer">Open TLDR Reader (invite-only) →</a>
 							<a href="https://github.com/BobbyJoeCool/TLDR-Reader" target="_blank" rel="noopener noreferrer">TLDR Reader source →</a>
 						</p>
 						<div class="project-gallery" aria-label="TLDR Reader screenshots">
@@ -683,58 +935,6 @@
 			<h2 class="group-heading" id="experiments">Experiments &amp; in progress</h2>
 			<p class="group-intro">Things I built to learn a tool or scratch an itch. Some are still moving.</p>
 			<div class="expand-list two-up">
-				<details class="expand-card" id="voicewright">
-					<summary>
-						<h3>Voicewright</h3>
-						<p class="summary-meta"><span class="status-badge stable">Stable</span> v1.0.0 · Runs locally on a Mac</p>
-						<p>A local text-to-speech app: design a custom voice from a description, then render a tagged script to one audio file.</p>
-						<div class="badge-row" aria-hidden="true">
-							<img src="Assets/icons/Language-Icons/Python.png" alt="" title="Python" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Language-Icons/FastAPI.png" alt="" title="FastAPI" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Language-Icons/JavaScript.png" alt="" title="JavaScript" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Language-Icons/HTML5.png" alt="" title="HTML" width="32" height="32" loading="lazy" />
-							<img src="Assets/icons/Language-Icons/CSS3.png" alt="" title="CSS" width="32" height="32" loading="lazy" />
-						</div>
-					</summary>
-					<div class="expand-body">
-						<p>
-							Designs AI voices from a text description, then turns a tagged
-							script into a finished audio file that mixes emotions and sound
-							effects, for example
-							<code>[calm] The library opens at nine. {page turn}</code>. The
-							models run on the Mac; the only network use is searching Freesound
-							to fill the local sound library. A FastAPI back end runs model jobs
-							in the background and serves a local web page.
-						</p>
-						<h4>Highlights</h4>
-						<ul>
-							<li>Voice design with Qwen3-TTS VoiceDesign: a neutral clip plus one preset per emotion</li>
-							<li>Speech and voice cloning with Chatterbox on MLX</li>
-							<li>Review voices take by take: regenerate, retune, or roll back to an earlier take</li>
-							<li>Sound library from Freesound, stored with each sound's credit and license</li>
-							<li>Script editor with tag highlighting and a check that reports every problem at once</li>
-						</ul>
-						<h4>How it's verified</h4>
-						<p>
-							The v1 QA pass checked all 61 user stories against the running app.
-							Most were checked by a script that drove the page in headless
-							Chrome with the real models; window launch, install, keyboard
-							behavior and drag and drop were checked by hand. There are also
-							400 unit tests, 66 Playwright browser tests that drive every area
-							of the page on fake models, and an offline smoke test with the
-							real models.
-						</p>
-						<h4>Stack</h4>
-						<p>Python, FastAPI, JavaScript, HTML, CSS, Qwen3-TTS, Chatterbox (MLX), pytest</p>
-						<p class="card-links"><a href="https://github.com/BobbyJoeCool/Voicewright" target="_blank" rel="noopener noreferrer">Voicewright source →</a></p>
-						<div class="project-gallery" aria-label="Voicewright screenshots">
-							<button type="button" class="gallery-thumb" data-full="Assets/projects/voicewright/scripts-area.webp" data-caption="Voicewright: The Scripts area: a tagged Script with an emotion change and a sound, and the finished Output playing">
-								<img src="Assets/projects/voicewright/scripts-area-thumb.webp" alt="Scripts area with a tagged script and the finished output playing" width="520" height="325" loading="lazy" />
-							</button>
-						</div>
-					</div>
-				</details>
-
 				<details class="expand-card" id="animated-spells">
 					<summary>
 						<h3>Animated Spells</h3>
@@ -767,7 +967,7 @@
 				<details class="expand-card" id="voyager">
 					<summary>
 						<h3>Voyager</h3>
-						<p class="summary-meta"><span class="status-badge live">Live</span> Home server · Hosting 2 apps, more moving in</p>
+						<p class="summary-meta"><span class="status-badge live">Live</span> Home server · Hosting 4 apps, more moving in</p>
 						<p>A 2011 MacBook Pro rebuilt as an always-on, headless Ubuntu server that hosts my apps in Docker behind a Cloudflare Tunnel.</p>
 						<div class="badge-row" aria-hidden="true">
 							<img src="Assets/icons/Tech-Icons/Ubuntu.svg" alt="" title="Ubuntu Server" width="32" height="32" loading="lazy" />
@@ -790,7 +990,9 @@
 						<ul>
 							<li><a href="#family-passport-map">Family Passport Map</a>: moved from Azure App Service in v2.5.0, live at passport.bobbyjoecool.dev</li>
 							<li><a href="#lensiq">LensIQ</a>: my Notion dashboards, behind Cloudflare Access so only listed accounts get in</li>
-							<li>A Cloudflare Tunnel (cloudflared) that publishes both sites with no open router ports</li>
+							<li><a href="#tldr-reader">TLDR Reader</a>: moved from Azure Static Web Apps, Functions and Cosmos DB in v3.0, now Express and PostgreSQL behind Cloudflare Access, live at tldr.bobbyjoecool.dev</li>
+							<li><a href="#hailiq">HailIQ</a>: my AI gateway, with no public address at all; apps reach it over Tailscale or a private Docker network</li>
+							<li>A Cloudflare Tunnel (cloudflared) that publishes the public sites with no open router ports</li>
 							<li>A Samba file share for the house</li>
 							<li>A nightly backup job (cron) that archives app data and keeps 14 days of copies</li>
 						</ul>
@@ -809,6 +1011,49 @@
 						</ul>
 						<h4>Stack</h4>
 						<p>Ubuntu Server, Docker, Docker Compose, Cloudflare Tunnel, Cloudflare Access, Tailscale, Samba, Bash, cron, SSH</p>
+					</div>
+				</details>
+				<details class="expand-card" id="seven">
+					<summary>
+						<h3>Seven</h3>
+						<p class="summary-meta"><span class="status-badge live">Live</span> Home dashboard · MagicMirror² with custom React modules</p>
+						<p>An always-on screen at home that shows the family calendar, the weather, severe weather alerts and the health of my home server.</p>
+						<div class="badge-row" aria-hidden="true">
+							<img src="Assets/icons/Language-Icons/JavaScript.png" alt="" title="JavaScript" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/React.png" alt="" title="React" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/Python.png" alt="" title="Python" width="32" height="32" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Docker.png" alt="" title="Docker" width="32" height="32" loading="lazy" />
+						</div>
+					</summary>
+					<div class="expand-body">
+						<p>
+							Seven is a small computer that runs the open-source MagicMirror²
+							in Docker and shows it full screen in Firefox. The
+							widgets on it are modules I built for it, plus a phone app that
+							controls the screen. It also keeps an eye on
+							<a href="#voyager">Voyager</a>, my home server.
+						</p>
+						<h4>What I built</h4>
+						<ul>
+							<li>Day, weather and 7-day panels in React, with art and colors for US holidays</li>
+							<li>National Weather Service alerts, checked every two minutes; the panel stays hidden when there are none and says so if the service can't be reached</li>
+							<li>An iCloud calendar reader that uses CalDAV with read requests only, so no calendar needs a public link</li>
+							<li>A PIN-protected phone app to switch calendar views, set brightness and screen hours, and hide or move widgets</li>
+							<li>A Voyager status box with service health and disk space, and a page that explains what's wrong and why</li>
+						</ul>
+						<h4>Built to fail honestly</h4>
+						<ul>
+							<li>If a weather update fails, the last forecast stays up with its age</li>
+							<li>If Voyager's report goes stale, its box turns red instead of showing old green lights</li>
+							<li>If Apple refuses the calendar password, the reader stops trying so the account can't get locked</li>
+						</ul>
+						<h4>Stack</h4>
+						<p>JavaScript, React, Node.js, esbuild, MagicMirror², Python, Docker, CalDAV, Open-Meteo, National Weather Service API, cron</p>
+						<div class="project-gallery" aria-label="Seven screenshots">
+							<button type="button" class="gallery-thumb" data-full="Assets/projects/seven/dashboard.webp" data-caption="The dashboard with sample events and weather: today, Voyager's status, the month, an alert and the next 7 days">
+								<img src="Assets/projects/seven/dashboard-thumb.webp" alt="Dark dashboard with a clock, server status, weather, a December calendar with holiday art, and a 7-day outlook" width="640" height="360" loading="lazy" />
+							</button>
+						</div>
 					</div>
 				</details>
 			</div>
@@ -923,8 +1168,8 @@
 			<div class="expand-list">
 				<details class="expand-card" id="cheatsheets">
 					<summary>
-						<h3>CheatSheets</h3>
-						<p class="summary-meta"><span class="status-badge live">Live</span> 4,066 sheets across 72 collections</p>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/cheatsheets/icon.webp" alt="" width="64" height="64" />CheatSheets</h3>
+						<p class="summary-meta"><span class="status-badge live">Live</span> 4,126 sheets across 73 collections</p>
 						<p>Single-page technical reference sheets that print on one 8.5″ × 11″ page, with a dark screen mode and a light print mode.</p>
 						<div class="badge-row" aria-hidden="true">
 							<img src="Assets/icons/Language-Icons/HTML5.png" alt="" title="HTML" width="32" height="32" loading="lazy" />
@@ -951,8 +1196,8 @@
 						<p>
 							Concepts and tools, testing, command line, Python, Java, the C
 							family, JavaScript/TypeScript, web design, server and full-stack,
-							databases, markup, cloud, DevOps and containers, office tools, and
-							more.
+							databases, markup, cloud, DevOps and containers, AI engineering,
+							office tools, and more.
 						</p>
 						<h4>Stack</h4>
 						<p>HTML, CSS, JavaScript, Prism.js, GitHub Pages</p>

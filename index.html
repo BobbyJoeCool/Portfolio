@@ -6,14 +6,14 @@
 		<title>Robert Breutzmann | Software Developer</title>
 		<meta
 			name="description"
-			content="Robert Breutzmann, software developer (React, TypeScript, SQL). Projects: FitIQ, PalletIQ, ScribeIQ, Moffat Bay Marina and Family Passport Map."
+			content="Robert Breutzmann, software developer (React, TypeScript, SQL). Projects: Moffat Bay Marina, HailIQ, LoreIQ, PalletIQ, ScribeIQ and VoiceWrightIQ."
 		/>
 		<link rel="canonical" href="https://bobbyjoecool.dev/" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content="Robert Breutzmann | Software Developer" />
 		<meta
 			property="og:description"
-			content="I build and test full-stack apps with React, TypeScript and SQL. Flagship projects: FitIQ, PalletIQ and ScribeIQ."
+			content="I build and test full-stack apps with React, TypeScript and SQL. Featured projects: Moffat Bay Marina, HailIQ, LoreIQ and PalletIQ."
 		/>
 		<meta property="og:url" content="https://bobbyjoecool.dev/" />
 		<meta property="og:image" content="https://bobbyjoecool.dev/Assets/Images/profile.jpg" />
@@ -43,14 +43,15 @@
 					<h1 id="hero-name">Robert Breutzmann</h1>
 					<p class="hero-tagline">Software Developer · React · TypeScript · SQL</p>
 					<p>
-						I build full-stack web and desktop apps with React, TypeScript and
-						SQL, and I test them: database isolation tests, Playwright
-						end-to-end suites, and CI on every change. My flagship projects are
-						<a href="#fitiq">FitIQ</a>, a live workout tracker on Supabase and
-						Postgres; <a href="#palletiq">PalletIQ</a>, a warehouse inventory
-						system with a tablet app and an Electron manager app; and
-						<a href="#scribeiq">ScribeIQ</a>, an on-device call transcriber for
-						macOS.
+						I build full-stack web and desktop apps with React, TypeScript,
+						Python and SQL, and I test them with unit suites, Playwright
+						end-to-end tests and CI. My featured projects are
+						<a href="#moffat-bay">Moffat Bay Marina</a>, a live booking site I
+						led a team of four to build; <a href="#hailiq">HailIQ</a>, a
+						self-hosted AI gateway; <a href="#loreiq">LoreIQ</a>, a private AI
+						assistant for tabletop game masters; and
+						<a href="#palletiq">PalletIQ</a>, a warehouse inventory system with a
+						tablet app and an Electron manager app.
 					</p>
 					<p class="hero-support">
 						B.S. in Software Development, Summa Cum Laude, Bellevue University
@@ -101,60 +102,135 @@
 			<section id="projects" class="card-row" aria-labelledby="featured-heading">
 				<h2 id="featured-heading">Featured Projects</h2>
 
-				<article class="project" id="fitiq">
+				<article class="project" id="moffat-bay">
 					<div class="project-text">
-						<h3>FitIQ</h3>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/moffat-bay/icon.webp" alt="" width="64" height="64" />Moffat Bay Marina</h3>
 						<p class="project-meta">
-							<span class="status-badge live">Live</span> v1.5.5 · Side project
+							<span class="status-badge live">Live</span> Team capstone · I was
+							team lead
 						</p>
 						<p>
-							A workout and progress tracker for a small household, installable
-							as a PWA. The React app talks straight to Supabase and Postgres
-							with no custom backend, so privacy lives in the database: Row
-							Level Security on every table, plus ownership triggers that stop a
-							row from pointing at someone else's data.
+							A marina slip-booking site built by a team of four in Jakarta EE,
+							JSP and MySQL. As team lead I set up page contracts and role
+							rotation. I built the Registration, Book a Slip and My Fleet pages
+							and the Login and Edit User Info / Register a Boat back ends, owned
+							database management after our shared initial design, and deployed
+							the site to Azure App Service with Azure Database for MySQL.
 						</p>
-						<p class="verified">
-							<strong>How it's verified:</strong> a two-account isolation test
-							(188 checks) and Playwright end-to-end tests in GitHub Actions
-							against a local Supabase stack.
-						</p>
-						<p class="demo-login">
-							Demo login: <code>demo@bobbyjoecool.dev</code> /
-							<code>try-fitiq-demo</code>
+						<p class="card-note">
+							The Azure instance sleeps when idle, so the first visit can take
+							up to a minute to load.
 						</p>
 						<div class="tech-stack" aria-label="Stack">
+							<img src="Assets/icons/Language-Icons/Java.png" alt="Java and Jakarta EE" title="Java / Jakarta EE" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/JSP.png" alt="JSP and JSTL" title="JSP / JSTL" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/MySQL.png" alt="MySQL" title="MySQL" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Azure.png" alt="Azure App Service" title="Azure App Service" width="44" height="44" loading="lazy" />
+						</div>
+					</div>
+					<div class="project-gallery" aria-label="Moffat Bay Marina screenshots">
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/home.webp" data-caption="Moffat Bay Marina: Home page with the Book a Slip call to action">
+							<img src="Assets/projects/moffat-bay/home-thumb.webp" alt="Home page with the Book a Slip call to action" width="480" height="300" loading="lazy" />
+						</button>
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/register.webp" data-caption="Moffat Bay Marina: Account registration form with live password rules">
+							<img src="Assets/projects/moffat-bay/register-thumb.webp" alt="Account registration form with live password rules" width="480" height="300" loading="lazy" />
+						</button>
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/reservation.webp" data-caption="Moffat Bay Marina: Reserve Your Slip page, prompting the visitor to sign in">
+							<img src="Assets/projects/moffat-bay/reservation-thumb.webp" alt="Reserve Your Slip page, prompting the visitor to sign in" width="480" height="300" loading="lazy" />
+						</button>
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/about.webp" data-caption="Moffat Bay Marina: About page for the marina">
+							<img src="Assets/projects/moffat-bay/about-thumb.webp" alt="About page for the marina" width="480" height="300" loading="lazy" />
+						</button>
+					</div>
+					<div class="project-links">
+						<a href="https://moffatbay-blueteam-ac9638.azurewebsites.net/" target="_blank" rel="noopener noreferrer" class="btn live">Visit Moffat Bay Marina</a>
+						<a href="https://github.com/BobbyJoeCool/csd460-blueteam" target="_blank" rel="noopener noreferrer" class="btn">Moffat Bay team repo</a>
+					</div>
+				</article>
+
+				<article class="project" id="hailiq">
+					<div class="project-text">
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/hailiq/icon.webp" alt="" width="64" height="64" />HailIQ</h3>
+						<p class="project-meta">
+							<span class="status-badge live">Live</span> v1.4.0 · Private, on my home server
+						</p>
+						<p>
+							A self-hosted AI gateway that my apps can call instead of calling providers directly. They send one OpenAI-style request, and HailIQ picks the model, falls back across free tiers when one runs out, keeps private requests away from providers that train on them, and reserves each paid call's worst-case cost against a monthly cap. It handles chat, transcription, speech and images.
+						</p>
+						<p class="verified">
+							<strong>How it's verified:</strong> 1,001 pytest tests with providers mocked and network access blocked, run in GitHub Actions on every push.
+						</p>
+						<p class="card-note">
+							It has no public address, so there's no live demo.
+						</p>
+						<div class="tech-stack" aria-label="Stack">
+							<img src="Assets/icons/Language-Icons/Python.png" alt="Python" title="Python" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/FastAPI.png" alt="FastAPI" title="FastAPI" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/SQLite.png" alt="SQLite" title="SQLite" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Docker.png" alt="Docker" title="Docker" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Tailscale.svg" alt="Tailscale" title="Tailscale" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="GitHub Actions" title="GitHub Actions" width="44" height="44" loading="lazy" />
+						</div>
+					</div>
+					<div class="project-gallery" aria-label="HailIQ screenshots">
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/hailiq/usage.webp" data-caption="HailIQ: Usage page: spend against the monthly cap, and requests by app (made-up data)">
+							<img src="Assets/projects/hailiq/usage-thumb.webp" alt="Usage page: spend against the monthly cap, and requests by app (made-up data)" width="480" height="300" loading="lazy" />
+						</button>
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/hailiq/apps.webp" data-caption="HailIQ: Apps page: each app's mode, privacy level and budget (made-up data)">
+							<img src="Assets/projects/hailiq/apps-thumb.webp" alt="Apps page: each app's mode, privacy level and budget (made-up data)" width="480" height="300" loading="lazy" />
+						</button>
+					</div>
+					<div class="project-links">
+						<a href="https://github.com/BobbyJoeCool/HailIQ" target="_blank" rel="noopener noreferrer" class="btn">HailIQ source</a>
+						<a href="projects.html#hailiq" class="btn">HailIQ case study</a>
+					</div>
+				</article>
+
+				<article class="project" id="loreiq">
+					<div class="project-text">
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/loreiq/icon.webp" alt="" width="64" height="64" />LoreIQ</h3>
+						<p class="project-meta">
+							<span class="status-badge stable">Stable</span> v1.1.0 · Runs locally with Ollama
+						</p>
+						<p>
+							A private AI co-DM for tabletop RPGs. It reads an Obsidian campaign vault, finds the lore that bears on each question, and lists the notes behind every answer. At the table, one tap on a phone gives an NPC, rumor or complication in seconds; between sessions it helps with prep, in the app or in an Obsidian plugin. Models run on the computer, so campaign notes never leave it.
+						</p>
+						<p class="verified">
+							<strong>How it's verified:</strong> 1,437 pytest tests, 805 Vitest tests and 206 Playwright end-to-end tests in GitHub Actions, plus an eval set that compares prompts on the real models.
+						</p>
+						<div class="tech-stack" aria-label="Stack">
+							<img src="Assets/icons/Language-Icons/Python.png" alt="Python" title="Python" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/FastAPI.png" alt="FastAPI" title="FastAPI" width="44" height="44" loading="lazy" />
 							<img src="Assets/icons/Language-Icons/TypeScript.png" alt="TypeScript" title="TypeScript" width="44" height="44" loading="lazy" />
 							<img src="Assets/icons/Language-Icons/React.png" alt="React" title="React" width="44" height="44" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/Vite.svg" alt="Vite" title="Vite" width="44" height="44" loading="lazy" />
-							<img src="Assets/icons/Language-Icons/SQL.png" alt="PostgreSQL (Supabase)" title="Supabase (Auth + PostgreSQL)" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/SQLite.png" alt="SQLite" title="SQLite" width="44" height="44" loading="lazy" />
 							<img src="Assets/icons/Tech-Icons/Playwright.svg" alt="Playwright" title="Playwright" width="44" height="44" loading="lazy" />
 							<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="GitHub Actions" title="GitHub Actions" width="44" height="44" loading="lazy" />
 						</div>
 					</div>
-					<div class="project-gallery" aria-label="FitIQ screenshots">
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/demo.webp" data-caption="FitIQ: Demo: choosing Leg Day, logging two sets with the rest timer, moving to the next exercise, and opening Progress">
-							<img src="Assets/projects/fitiq/demo-thumb.webp" alt="Animated demo of logging a workout" width="480" height="300" loading="lazy" />
+					<div class="project-gallery" aria-label="LoreIQ screenshots">
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/chat.webp" data-caption="LoreIQ: Chat: a reply about the campaign's lore, with the notes it used">
+							<img src="Assets/projects/loreiq/chat-thumb.webp" alt="Chat: a reply about the campaign's lore, with the notes it used" width="480" height="300" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/dashboard.webp" data-caption="FitIQ: Dashboard with the next workout, this week, and latest weight">
-							<img src="Assets/projects/fitiq/dashboard-thumb.webp" alt="Dashboard with the next workout, this week, and latest weight" width="480" height="300" loading="lazy" />
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/live.webp" data-caption="LoreIQ: Live: quick buttons and their feed of cards">
+							<img src="Assets/projects/loreiq/live-thumb.webp" alt="Live: quick buttons and their feed of cards" width="480" height="300" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/workout.webp" data-caption="FitIQ: Logging a set: Barbell Squat with last time, set 2 of 3, and the rest timer">
-							<img src="Assets/projects/fitiq/workout-thumb.webp" alt="Barbell Squat set logging with the rest timer" width="480" height="300" loading="lazy" />
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/phone-live.webp" data-caption="LoreIQ: Live on a phone">
+							<img src="Assets/projects/loreiq/phone-live-thumb.webp" alt="Live on a phone" width="480" height="300" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/fitiq/progress.webp" data-caption="FitIQ: Weight over time chart for 90 days">
-							<img src="Assets/projects/fitiq/progress-thumb.webp" alt="Weight over time chart" width="480" height="300" loading="lazy" />
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/loreiq/lore.webp" data-caption="LoreIQ: Lore entries with filters, search and the vault panel">
+							<img src="Assets/projects/loreiq/lore-thumb.webp" alt="Lore entries with filters, search and the vault panel" width="480" height="300" loading="lazy" />
 						</button>
 					</div>
 					<div class="project-links">
-						<a href="https://fitiq.bobbyjoecool.dev" target="_blank" rel="noopener noreferrer" class="btn live">Try the FitIQ demo</a>
-						<a href="https://github.com/BobbyJoeCool/FitIQ" target="_blank" rel="noopener noreferrer" class="btn">FitIQ source</a>
+						<a href="https://github.com/BobbyJoeCool/LoreIQ" target="_blank" rel="noopener noreferrer" class="btn">LoreIQ source</a>
+						<a href="projects.html#loreiq" class="btn">LoreIQ case study</a>
 					</div>
 				</article>
 
 				<article class="project" id="palletiq">
 					<div class="project-text">
-						<h3>PalletIQ</h3>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/palletiq/icon.webp" alt="" width="64" height="64" />PalletIQ</h3>
 						<p class="project-meta">
 							<span class="status-badge active">Active development</span>
 							Floor app v1.11.1 · Manager app v1.0.0
@@ -209,9 +285,9 @@
 
 				<article class="project" id="scribeiq">
 					<div class="project-text">
-						<h3>ScribeIQ</h3>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/scribeiq/icon.webp" alt="" width="64" height="64" />ScribeIQ</h3>
 						<p class="project-meta">
-							<span class="status-badge stable">Stable</span> v1.0.2 · macOS on
+							<span class="status-badge stable">Stable</span> v1.2.0 · macOS on
 							Apple Silicon
 						</p>
 						<p>
@@ -220,7 +296,9 @@
 							conversation is labeled without guessing, and the FastAPI server
 							owns the recording state machine. It integrates a small Swift
 							helper built on Apple's ScreenCaptureKit; Whisper transcribes on
-							the Mac after recording.
+							the Mac after recording. Since v1.2, optional Groq and ElevenLabs
+							engines run through <a href="projects.html#hailiq">HailIQ</a>, my
+							self-hosted AI gateway; Local stays the default.
 						</p>
 						<p class="verified">
 							<strong>How it's verified:</strong> Python tests for track
@@ -256,96 +334,40 @@
 					</div>
 				</article>
 
-				<article class="project" id="moffat-bay">
+				<article class="project" id="voicewright">
 					<div class="project-text">
-						<h3>Moffat Bay Marina</h3>
+						<h3 class="app-title"><img class="app-icon" src="Assets/projects/voicewright/icon.webp" alt="" width="64" height="64" />VoiceWrightIQ</h3>
 						<p class="project-meta">
-							<span class="status-badge live">Live</span> Team capstone · I was
-							team lead
+							<span class="status-badge stable">Stable</span> v1.1.0 · Runs locally on a Mac
 						</p>
 						<p>
-							A marina slip-booking site built by a team of four in Jakarta EE,
-							JSP and MySQL. As team lead I set up page contracts and role
-							rotation. I built the Registration, Book a Slip and My Fleet pages
-							and the Login and Edit User Info / Register a Boat back ends, owned
-							database management after our shared initial design, and deployed
-							the site to Azure App Service with Azure Database for MySQL.
+							A text-to-speech studio. Describe a voice in plain words and it designs one with a preset for each emotion, then turns a tagged script like <code>[angry] Get inside! {thunder}</code> into one finished audio file with sound effects. Open-source models do the work on the Mac; optional cloud engines run through <a href="projects.html#hailiq">HailIQ</a>.
 						</p>
-						<p class="card-note">
-							The Azure instance sleeps when idle, so the first visit can take
-							up to a minute to load.
+						<p class="verified">
+							<strong>How it's verified:</strong> 456 unit tests and 75 Playwright browser tests in GitHub Actions, and an offline smoke test on the real models.
 						</p>
 						<div class="tech-stack" aria-label="Stack">
-							<img src="Assets/icons/Language-Icons/Java.png" alt="Java and Jakarta EE" title="Java / Jakarta EE" width="44" height="44" loading="lazy" />
-							<img src="Assets/icons/Language-Icons/JSP.png" alt="JSP and JSTL" title="JSP / JSTL" width="44" height="44" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/MySQL.png" alt="MySQL" title="MySQL" width="44" height="44" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/Azure.png" alt="Azure App Service" title="Azure App Service" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/Python.png" alt="Python" title="Python" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/FastAPI.png" alt="FastAPI" title="FastAPI" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Language-Icons/JavaScript.png" alt="JavaScript" title="JavaScript" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/Playwright.svg" alt="Playwright" title="Playwright" width="44" height="44" loading="lazy" />
+							<img src="Assets/icons/Tech-Icons/GitHubActions.svg" alt="GitHub Actions" title="GitHub Actions" width="44" height="44" loading="lazy" />
 						</div>
 					</div>
-					<div class="project-gallery" aria-label="Moffat Bay Marina screenshots">
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/home.webp" data-caption="Moffat Bay Marina: Home page with the Book a Slip call to action">
-							<img src="Assets/projects/moffat-bay/home-thumb.webp" alt="Home page with the Book a Slip call to action" width="480" height="300" loading="lazy" />
+					<div class="project-gallery" aria-label="VoiceWrightIQ screenshots">
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/voicewright/scripts-area.webp" data-caption="VoiceWrightIQ: Scripts: a tagged script and its finished output">
+							<img src="Assets/projects/voicewright/scripts-area-thumb.webp" alt="Scripts: a tagged script and its finished output" width="480" height="300" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/register.webp" data-caption="Moffat Bay Marina: Account registration form with live password rules">
-							<img src="Assets/projects/moffat-bay/register-thumb.webp" alt="Account registration form with live password rules" width="480" height="300" loading="lazy" />
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/voicewright/voices.webp" data-caption="VoiceWrightIQ: Voices: design a voice, then review each emotion">
+							<img src="Assets/projects/voicewright/voices-thumb.webp" alt="Voices: design a voice, then review each emotion" width="480" height="300" loading="lazy" />
 						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/reservation.webp" data-caption="Moffat Bay Marina: Reserve Your Slip page, prompting the visitor to sign in">
-							<img src="Assets/projects/moffat-bay/reservation-thumb.webp" alt="Reserve Your Slip page, prompting the visitor to sign in" width="480" height="300" loading="lazy" />
-						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/moffat-bay/about.webp" data-caption="Moffat Bay Marina: About page for the marina">
-							<img src="Assets/projects/moffat-bay/about-thumb.webp" alt="About page for the marina" width="480" height="300" loading="lazy" />
+						<button type="button" class="gallery-thumb" data-full="Assets/projects/voicewright/sounds.webp" data-caption="VoiceWrightIQ: Sounds: the local library and Freesound search">
+							<img src="Assets/projects/voicewright/sounds-thumb.webp" alt="Sounds: the local library and Freesound search" width="480" height="300" loading="lazy" />
 						</button>
 					</div>
 					<div class="project-links">
-						<a href="https://moffatbay-blueteam-ac9638.azurewebsites.net/" target="_blank" rel="noopener noreferrer" class="btn live">Visit Moffat Bay Marina</a>
-						<a href="https://github.com/BobbyJoeCool/csd460-blueteam" target="_blank" rel="noopener noreferrer" class="btn">Moffat Bay team repo</a>
-					</div>
-				</article>
-
-				<article class="project" id="family-passport-map">
-					<div class="project-text">
-						<h3>Family Passport Map</h3>
-						<p class="project-meta">
-							<span class="status-badge live">Live</span> v2.5.0 · Side project
-						</p>
-						<p>
-							Tracks which US states and countries each family member has
-							visited, with a color per person, a side-by-side Compare view, and
-							PWA install. React and Express with Prisma and SQLite, in Docker on
-							my home server; sign in with Microsoft, Google, GitHub or a passkey,
-							and each account's people and photos stay private.
-						</p>
-						<p class="demo-login">
-							No account needed for the guest demo: it runs in your browser with
-							a made-up family, and nothing is saved.
-						</p>
-						<div class="tech-stack" aria-label="Stack">
-							<img src="Assets/icons/Language-Icons/TypeScript.png" alt="TypeScript" title="TypeScript" width="44" height="44" loading="lazy" />
-							<img src="Assets/icons/Language-Icons/React.png" alt="React" title="React" width="44" height="44" loading="lazy" />
-							<img src="Assets/icons/Language-Icons/NodeJS.png" alt="Node.js and Express" title="Node.js / Express" width="44" height="44" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/Prisma.png" alt="Prisma" title="Prisma" width="44" height="44" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/SQLite.png" alt="SQLite" title="SQLite" width="44" height="44" loading="lazy" />
-							<img src="Assets/icons/Tech-Icons/Docker.png" alt="Docker" title="Docker (on my home server)" width="44" height="44" loading="lazy" />
-						</div>
-					</div>
-					<div class="project-gallery" aria-label="Family Passport Map screenshots">
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/us-map.webp" data-caption="Family Passport Map: US map with visited states colored by family member">
-							<img src="Assets/projects/family-passport-map/us-map-thumb.webp" alt="US map with visited states colored by family member" width="480" height="300" loading="lazy" />
-						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/world-map.webp" data-caption="Family Passport Map: World map, explored one continent at a time">
-							<img src="Assets/projects/family-passport-map/world-map-thumb.webp" alt="World map, explored one continent at a time" width="480" height="300" loading="lazy" />
-						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/us-compare.webp" data-caption="Family Passport Map: Compare view with family members' maps side by side">
-							<img src="Assets/projects/family-passport-map/us-compare-thumb.webp" alt="Compare view with family members' maps side by side" width="480" height="300" loading="lazy" />
-						</button>
-						<button type="button" class="gallery-thumb" data-full="Assets/projects/family-passport-map/mobile.webp" data-caption="Family Passport Map: Installed as a PWA on a phone">
-							<img src="Assets/projects/family-passport-map/mobile-thumb.webp" alt="Installed as a PWA on a phone" width="480" height="300" loading="lazy" />
-						</button>
-					</div>
-					<div class="project-links">
-						<a href="https://bobbyjoecool.github.io/FamilyPassportMap/" target="_blank" rel="noopener noreferrer" class="btn live">Try the guest demo</a>
-						<a href="https://passport.bobbyjoecool.dev" target="_blank" rel="noopener noreferrer" class="btn live">Visit Family Passport Map</a>
-						<a href="https://github.com/BobbyJoeCool/FamilyPassportMap" target="_blank" rel="noopener noreferrer" class="btn">Family Passport Map source</a>
+						<a href="https://github.com/BobbyJoeCool/VoiceWrightIQ" target="_blank" rel="noopener noreferrer" class="btn">VoiceWrightIQ source</a>
+						<a href="projects.html#voicewright" class="btn">VoiceWrightIQ case study</a>
 					</div>
 				</article>
 
@@ -364,7 +386,7 @@
 					</div>
 					<div>
 						<dt>Frontend</dt>
-						<dd>React, Vite, Tailwind CSS, Electron</dd>
+						<dd>React, React Native, Vite, Tailwind CSS, Electron</dd>
 					</div>
 					<div>
 						<dt>Backend</dt>
