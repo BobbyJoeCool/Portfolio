@@ -60,13 +60,37 @@
 
 				<div class="entry">
 					<p class="entry-head">
-						<span><strong>FitIQ</strong> · Live</span>
-						<a href="https://fitiq.bobbyjoecool.dev">fitiq.bobbyjoecool.dev</a>
+						<span><strong>Moffat Bay Marina</strong> · Team capstone, Team Lead</span>
+						<a href="https://github.com/BobbyJoeCool/csd460-blueteam">github.com/BobbyJoeCool/csd460-blueteam</a>
 					</p>
-					<p class="stack">React, TypeScript, Vite, Supabase (Auth + PostgreSQL), Playwright, GitHub Actions</p>
+					<p class="stack">Java, Jakarta EE (JSP/JSTL), MySQL, Maven, Apache Tomcat, Azure App Service</p>
 					<ul>
-						<li>Built a household workout tracker with no custom backend: the React app talks straight to Supabase, so privacy is enforced in Postgres with Row Level Security on every table plus ownership triggers.</li>
-						<li>Verified by a two-account RLS isolation suite (188 checks) and Playwright E2E tests in GitHub Actions.</li>
+						<li>Led a team of four: set up page contracts and role rotation; built Registration, Book a Slip, My Fleet, Login and Edit User Info.</li>
+						<li>Deployed to Azure App Service with Azure Database for MySQL; owned database management and the ERD after the initial design.</li>
+					</ul>
+				</div>
+
+				<div class="entry">
+					<p class="entry-head">
+						<span><strong>HailIQ</strong> · Live (private)</span>
+						<a href="https://github.com/BobbyJoeCool/HailIQ">github.com/BobbyJoeCool/HailIQ</a>
+					</p>
+					<p class="stack">Python, FastAPI, LiteLLM SDK, SQLite, Docker, Tailscale, pytest, GitHub Actions</p>
+					<ul>
+						<li>Built a self-hosted AI gateway my apps call instead of providers: one OpenAI-compatible API, fallback across free tiers with per-model cooldowns, privacy routing, and a monthly cap that reserves each paid call's worst-case cost.</li>
+						<li>Runs in Docker on my home server, reachable only over Tailscale; my ScribeIQ and VoiceWrightIQ apps can route their cloud engines through it. 1,001 pytest tests in CI.</li>
+					</ul>
+				</div>
+
+				<div class="entry">
+					<p class="entry-head">
+						<span><strong>LoreIQ</strong> · v1.1</span>
+						<a href="https://github.com/BobbyJoeCool/LoreIQ">github.com/BobbyJoeCool/LoreIQ</a>
+					</p>
+					<p class="stack">Python, FastAPI, React, TypeScript, SQLite (vector search), Ollama, Playwright, GitHub Actions</p>
+					<ul>
+						<li>Built a local, private AI assistant for tabletop game masters: retrieval over an Obsidian vault by name, keyword and meaning, with the notes behind each answer listed; web app, phone view and Obsidian plugin.</li>
+						<li>Verified by 1,437 pytest, 805 Vitest and 206 Playwright tests in CI, plus an eval set that compares prompts on real models.</li>
 					</ul>
 				</div>
 
@@ -82,32 +106,8 @@
 					</ul>
 				</div>
 
-				<div class="entry">
-					<p class="entry-head">
-						<span><strong>HailIQ</strong> · Live (private)</span>
-						<a href="https://github.com/BobbyJoeCool/HailIQ">github.com/BobbyJoeCool/HailIQ</a>
-					</p>
-					<p class="stack">Python, FastAPI, LiteLLM SDK, SQLite, Docker, Tailscale, pytest, GitHub Actions</p>
-					<ul>
-						<li>Built a self-hosted AI gateway my apps call instead of providers: one OpenAI-compatible API, fallback across free tiers with per-model cooldowns, privacy routing, and a monthly cap that reserves each paid call's worst-case cost.</li>
-						<li>Runs in Docker on my home server, reachable only over Tailscale; my ScribeIQ transcriber routes its cloud engines through it. 453 pytest tests in CI.</li>
-					</ul>
-				</div>
-
-				<div class="entry">
-					<p class="entry-head">
-						<span><strong>Moffat Bay Marina</strong> · Team capstone, Team Lead</span>
-						<a href="https://github.com/BobbyJoeCool/csd460-blueteam">github.com/BobbyJoeCool/csd460-blueteam</a>
-					</p>
-					<p class="stack">Java, Jakarta EE (JSP/JSTL), MySQL, Maven, Apache Tomcat, Azure App Service</p>
-					<ul>
-						<li>Led a team of four: set up page contracts and role rotation; built Registration, Book a Slip, My Fleet, Login and Edit User Info.</li>
-						<li>Deployed to Azure App Service with Azure Database for MySQL; owned database management and the ERD after the initial design.</li>
-					</ul>
-				</div>
-
 				<p class="more">
-					More at <a href="https://bobbyjoecool.dev/">bobbyjoecool.dev</a>: LoreIQ, ScribeIQ, LensIQ, Family Passport Map.
+					More at <a href="https://bobbyjoecool.dev/">bobbyjoecool.dev</a>: ScribeIQ, VoiceWrightIQ, DragonLedger, FitIQ, LensIQ.
 				</p>
 			</section>
 
