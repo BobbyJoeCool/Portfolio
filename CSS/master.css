@@ -651,13 +651,6 @@ A <details> card: the summary is the compact view, the body is the full write-up
 	object-fit: contain;
 }
 
-.expand-card .badge-row img[src$=".svg"] {
-	padding: 5px;
-	border-radius: 50%;
-	background-color: var(--bg-primary);
-	border: 1px solid var(--accent-cyan);
-}
-
 .expand-body {
 	padding: 0 1.5rem 1.5rem;
 	color: var(--text-secondary);

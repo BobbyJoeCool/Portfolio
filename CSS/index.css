@@ -502,14 +502,6 @@
 	object-fit: contain;
 }
 
-/* Devicon SVGs have no backdrop, so give them the same dark badge as the PNG icons */
-.project .tech-stack img[src$=".svg"] {
-	padding: 8px;
-	border-radius: 50%;
-	background-color: var(--bg-primary);
-	border: 2px solid var(--accent-cyan);
-}
-
 /* RESPONSIVE TUNING */
 
 @media (max-width: 600px) {
